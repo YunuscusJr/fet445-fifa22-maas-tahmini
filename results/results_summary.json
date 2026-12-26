@@ -1,0 +1,1120 @@
+{
+  "environment": {
+    "python": "3.12.13",
+    "os": "Linux-7.3.10-6-omarchy-x86_64-with-glibc2.44",
+    "cpu": "x86_64",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "random_state": 42,
+    "total_runtime_s": 557.17
+  },
+  "eda": {
+    "n_rows": 19178,
+    "n_cols": 29,
+    "n_features": 28,
+    "n_numeric_features": 27,
+    "n_categorical_features": 1,
+    "n_nulls": 0,
+    "n_dups_exact": 0,
+    "n_train": 15342,
+    "n_test": 3836,
+    "train_wage_mean": 8985.98,
+    "test_wage_mean": 9146.0,
+    "train_wage_median": 3000.0,
+    "test_wage_median": 3000.0,
+    "wage_min": 500.0,
+    "wage_q1": 1000.0,
+    "wage_median": 3000.0,
+    "wage_mean": 9017.989362811555,
+    "wage_std": 19470.176723602686,
+    "wage_q3": 8000.0,
+    "wage_p90": 22000.0,
+    "wage_p95": 37149.99999999782,
+    "wage_p99": 90000.0,
+    "wage_max": 350000.0,
+    "wage_skew": 6.47215026330076,
+    "wage_kurt": 63.06733955658687,
+    "wage_iqr_upper": 18500.0,
+    "wage_n_outliers_iqr": 2395,
+    "wage_pct_outliers_iqr": 12.49,
+    "n_nationalities": 163,
+    "nationalities_lt_10": 69,
+    "nationalities_ge_50": 60,
+    "age_min": 16,
+    "age_max": 54,
+    "age_mean": 25.2,
+    "age_std": 4.75,
+    "overall_min": 47,
+    "overall_max": 93,
+    "n_gk_profile": 2123,
+    "pct_gk_profile": 11.07,
+    "gk_mean_wage": 6352.71,
+    "outfield_mean_wage": 9349.76,
+    "age_group_wage_mean": {
+      "16-21": 3542.5,
+      "22-25": 8968.39,
+      "26-29": 12784.2,
+      "30-33": 12025.64,
+      "34+": 9954.43
+    },
+    "top_pearson": {
+      "overall": 0.6023,
+      "movement_reactions": 0.5402,
+      "potential": 0.4972,
+      "attacking_short_passing": 0.3249,
+      "skill_long_passing": 0.3119,
+      "skill_ball_control": 0.2918,
+      "skill_curve": 0.2739,
+      "attacking_volleys": 0.2595,
+      "skill_dribbling": 0.2528,
+      "attacking_crossing": 0.25
+    },
+    "top_spearman": {
+      "overall": 0.7661,
+      "movement_reactions": 0.6756,
+      "skill_ball_control": 0.5395,
+      "attacking_short_passing": 0.5278,
+      "potential": 0.5068,
+      "skill_dribbling": 0.4584,
+      "skill_long_passing": 0.4349,
+      "attacking_crossing": 0.3872,
+      "skill_curve": 0.3849,
+      "attacking_heading_accuracy": 0.3647
+    },
+    "top_mi": {
+      "overall": 0.6221,
+      "movement_reactions": 0.4044,
+      "skill_ball_control": 0.2852,
+      "potential": 0.2606,
+      "attacking_short_passing": 0.2458,
+      "skill_dribbling": 0.2106,
+      "defending_standing_tackle": 0.1798,
+      "defending_sliding_tackle": 0.1744,
+      "skill_long_passing": 0.1549,
+      "attacking_crossing": 0.1363
+    },
+    "n_high_corr_pairs_ge_085": 21,
+    "top_high_corr_pairs": [
+      {
+        "f1": "defending_standing_tackle",
+        "f2": "defending_sliding_tackle",
+        "r": 0.977
+      },
+      {
+        "f1": "goalkeeping_diving",
+        "f2": "goalkeeping_reflexes",
+        "r": 0.9733
+      },
+      {
+        "f1": "goalkeeping_handling",
+        "f2": "goalkeeping_reflexes",
+        "r": 0.9713
+      },
+      {
+        "f1": "goalkeeping_diving",
+        "f2": "goalkeeping_handling",
+        "r": 0.971
+      },
+      {
+        "f1": "goalkeeping_positioning",
+        "f2": "goalkeeping_reflexes",
+        "r": 0.9707
+      },
+      {
+        "f1": "goalkeeping_diving",
+        "f2": "goalkeeping_positioning",
+        "r": 0.9706
+      },
+      {
+        "f1": "goalkeeping_handling",
+        "f2": "goalkeeping_positioning",
+        "r": 0.97
+      },
+      {
+        "f1": "goalkeeping_kicking",
+        "f2": "goalkeeping_reflexes",
+        "r": 0.9679
+      }
+    ],
+    "ols_raw_neg_pred_pct": 24.34
+  },
+  "schema": {
+    "wage_eur": {
+      "dtype": "float64",
+      "min": 500.0,
+      "max": 350000.0,
+      "mean": 9017.989362811555,
+      "std": 19470.176723602686,
+      "missing_pct": 0.0
+    },
+    "age": {
+      "dtype": "int64",
+      "min": 16.0,
+      "max": 54.0,
+      "mean": 25.201168005005737,
+      "std": 4.746182663378635,
+      "missing_pct": 0.0
+    },
+    "height_cm": {
+      "dtype": "int64",
+      "min": 155.0,
+      "max": 206.0,
+      "mean": 181.28814266346856,
+      "std": 6.862150010068699,
+      "missing_pct": 0.0
+    },
+    "weight_kg": {
+      "dtype": "int64",
+      "min": 49.0,
+      "max": 110.0,
+      "mean": 74.9304932735426,
+      "std": 7.0655729336644715,
+      "missing_pct": 0.0
+    },
+    "nationality_name": {
+      "dtype": "categorical",
+      "nunique": 163,
+      "top": "England",
+      "missing_pct": 0.0
+    },
+    "overall": {
+      "dtype": "int64",
+      "min": 47.0,
+      "max": 93.0,
+      "mean": 65.7602461153405,
+      "std": 6.882431864184518,
+      "missing_pct": 0.0
+    },
+    "potential": {
+      "dtype": "int64",
+      "min": 49.0,
+      "max": 95.0,
+      "mean": 71.07644175617895,
+      "std": 6.089398207247977,
+      "missing_pct": 0.0
+    },
+    "attacking_crossing": {
+      "dtype": "int64",
+      "min": 6.0,
+      "max": 94.0,
+      "mean": 49.56804672020023,
+      "std": 18.03101697309139,
+      "missing_pct": 0.0
+    },
+    "attacking_finishing": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 95.0,
+      "mean": 45.89023881530921,
+      "std": 19.71819765607648,
+      "missing_pct": 0.0
+    },
+    "attacking_heading_accuracy": {
+      "dtype": "int64",
+      "min": 5.0,
+      "max": 93.0,
+      "mean": 51.77333402857441,
+      "std": 17.28944306140703,
+      "missing_pct": 0.0
+    },
+    "attacking_short_passing": {
+      "dtype": "int64",
+      "min": 7.0,
+      "max": 94.0,
+      "mean": 58.86072583168214,
+      "std": 14.488837848796209,
+      "missing_pct": 0.0
+    },
+    "attacking_volleys": {
+      "dtype": "int64",
+      "min": 3.0,
+      "max": 90.0,
+      "mean": 42.45844196475128,
+      "std": 17.652275353844807,
+      "missing_pct": 0.0
+    },
+    "skill_dribbling": {
+      "dtype": "int64",
+      "min": 4.0,
+      "max": 96.0,
+      "mean": 55.6611221190948,
+      "std": 18.78184526235757,
+      "missing_pct": 0.0
+    },
+    "skill_curve": {
+      "dtype": "int64",
+      "min": 6.0,
+      "max": 94.0,
+      "mean": 47.263426843257896,
+      "std": 18.178630149924665,
+      "missing_pct": 0.0
+    },
+    "skill_fk_accuracy": {
+      "dtype": "int64",
+      "min": 4.0,
+      "max": 94.0,
+      "mean": 42.237094587548235,
+      "std": 17.174303927191755,
+      "missing_pct": 0.0
+    },
+    "skill_long_passing": {
+      "dtype": "int64",
+      "min": 9.0,
+      "max": 93.0,
+      "mean": 53.06012097194702,
+      "std": 15.02474654826902,
+      "missing_pct": 0.0
+    },
+    "skill_ball_control": {
+      "dtype": "int64",
+      "min": 8.0,
+      "max": 96.0,
+      "mean": 58.469339868599434,
+      "std": 16.65818564467178,
+      "missing_pct": 0.0
+    },
+    "movement_acceleration": {
+      "dtype": "int64",
+      "min": 14.0,
+      "max": 97.0,
+      "mean": 64.65768067577433,
+      "std": 15.164942283295176,
+      "missing_pct": 0.0
+    },
+    "movement_sprint_speed": {
+      "dtype": "int64",
+      "min": 15.0,
+      "max": 97.0,
+      "mean": 64.72056523099384,
+      "std": 14.9614155135015,
+      "missing_pct": 0.0
+    },
+    "movement_agility": {
+      "dtype": "int64",
+      "min": 18.0,
+      "max": 96.0,
+      "mean": 63.50589216810929,
+      "std": 14.860439276224268,
+      "missing_pct": 0.0
+    },
+    "movement_reactions": {
+      "dtype": "int64",
+      "min": 25.0,
+      "max": 94.0,
+      "mean": 61.436906872458025,
+      "std": 9.04254646214689,
+      "missing_pct": 0.0
+    },
+    "movement_balance": {
+      "dtype": "int64",
+      "min": 15.0,
+      "max": 96.0,
+      "mean": 64.07831890708103,
+      "std": 14.327970263312935,
+      "missing_pct": 0.0
+    },
+    "defending_standing_tackle": {
+      "dtype": "int64",
+      "min": 5.0,
+      "max": 93.0,
+      "mean": 48.03243299614141,
+      "std": 21.227856268794493,
+      "missing_pct": 0.0
+    },
+    "defending_sliding_tackle": {
+      "dtype": "int64",
+      "min": 5.0,
+      "max": 92.0,
+      "mean": 45.89081238919595,
+      "std": 20.750015453550212,
+      "missing_pct": 0.0
+    },
+    "goalkeeping_diving": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 91.0,
+      "mean": 16.397278131191992,
+      "std": 17.56120434659465,
+      "missing_pct": 0.0
+    },
+    "goalkeeping_handling": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 92.0,
+      "mean": 16.18724580248201,
+      "std": 16.82912382399898,
+      "missing_pct": 0.0
+    },
+    "goalkeeping_kicking": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 93.0,
+      "mean": 16.049066638857024,
+      "std": 16.55561155273371,
+      "missing_pct": 0.0
+    },
+    "goalkeeping_positioning": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 92.0,
+      "mean": 16.221660235686723,
+      "std": 17.048276318087094,
+      "missing_pct": 0.0
+    },
+    "goalkeeping_reflexes": {
+      "dtype": "int64",
+      "min": 2.0,
+      "max": 90.0,
+      "mean": 16.484722077380333,
+      "std": 17.87328294661642,
+      "missing_pct": 0.0
+    }
+  },
+  "feature_subsets": {
+    "Ham Öznitelikler": {
+      "n_features": 84,
+      "sample_features": [
+        "num__age",
+        "num__height_cm",
+        "num__weight_kg",
+        "num__overall",
+        "num__potential",
+        "num__attacking_crossing",
+        "num__attacking_finishing",
+        "num__attacking_heading_accuracy",
+        "num__attacking_short_passing",
+        "num__attacking_volleys",
+        "num__skill_dribbling",
+        "num__skill_curve",
+        "num__skill_fk_accuracy",
+        "num__skill_long_passing",
+        "num__skill_ball_control"
+      ]
+    },
+    "Tüm Öznitelikler (ÖM)": {
+      "n_features": 93,
+      "sample_features": [
+        "num__age",
+        "num__height_cm",
+        "num__weight_kg",
+        "num__overall",
+        "num__potential",
+        "num__attacking_crossing",
+        "num__attacking_finishing",
+        "num__attacking_heading_accuracy",
+        "num__attacking_short_passing",
+        "num__attacking_volleys",
+        "num__skill_dribbling",
+        "num__skill_curve",
+        "num__skill_fk_accuracy",
+        "num__skill_long_passing",
+        "num__skill_ball_control"
+      ]
+    },
+    "PCA (%95 Varyans)": {
+      "n_features": 14,
+      "sample_features": [
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14"
+      ]
+    },
+    "Filtre: ANOVA F (k=25)": {
+      "n_features": 25,
+      "sample_features": [
+        "num__age",
+        "num__overall",
+        "num__potential",
+        "num__attacking_crossing",
+        "num__attacking_finishing",
+        "num__attacking_heading_accuracy",
+        "num__attacking_short_passing",
+        "num__attacking_volleys",
+        "num__skill_dribbling",
+        "num__skill_curve",
+        "num__skill_fk_accuracy",
+        "num__skill_long_passing",
+        "num__skill_ball_control",
+        "num__movement_acceleration",
+        "num__movement_sprint_speed"
+      ]
+    },
+    "Gömülü: L1/Lasso": {
+      "n_features": 30,
+      "sample_features": [
+        "num__overall",
+        "num__overall_sq",
+        "cat__nationality_name_Austria",
+        "cat__nationality_name_Belgium",
+        "cat__nationality_name_Bolivia",
+        "cat__nationality_name_Chile",
+        "cat__nationality_name_China PR",
+        "cat__nationality_name_Colombia",
+        "cat__nationality_name_Croatia",
+        "cat__nationality_name_Czech Republic",
+        "cat__nationality_name_Denmark",
+        "cat__nationality_name_Ecuador",
+        "cat__nationality_name_England",
+        "cat__nationality_name_Greece",
+        "cat__nationality_name_Italy"
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "key": "dummy_mean",
+      "category": "Kukla",
+      "model_name": "DummyRegressor (Ortalama)",
+      "fs_label": "Yok (0)",
+      "n_features": 0,
+      "best_params": {},
+      "cv_rmse_mean": 19219.98454271355,
+      "cv_rmse_std": 1212.3239800274443,
+      "train_rmse_mean": 19247.217384431297,
+      "overfit_rmse_gap": -27.232841717745032,
+      "cv_mae_mean": 9777.408257143292,
+      "cv_mae_std": 289.1235104224498,
+      "cv_r2_mean": -0.00037823846503530766,
+      "cv_r2_std": 0.0005039369371866685,
+      "train_r2_mean": 0.0,
+      "cv_mape_mean": 484.44279818147334,
+      "cv_mape_std": 5.448649266609276,
+      "fit_time_s": 0.001,
+      "tuning_time_s": 0.0
+    },
+    {
+      "key": "dummy_median",
+      "category": "Kukla",
+      "model_name": "DummyRegressor (Medyan)",
+      "fs_label": "Yok (0)",
+      "n_features": 0,
+      "best_params": {},
+      "cv_rmse_mean": 20127.410349927966,
+      "cv_rmse_std": 1251.4233907917264,
+      "train_rmse_mean": 20156.592791044623,
+      "overfit_rmse_gap": -29.182441116656264,
+      "cv_mae_mean": 7708.54799625986,
+      "cv_mae_std": 331.1929068228489,
+      "cv_r2_mean": -0.09716348299190472,
+      "cv_r2_std": 0.004096615987025313,
+      "train_r2_mean": -0.09673467567179243,
+      "cv_mape_mean": 144.335254017839,
+      "cv_mape_std": 0.7160468312020605,
+      "fit_time_s": 0.002,
+      "tuning_time_s": 0.0
+    },
+    {
+      "key": "ols_raw",
+      "category": "Temel",
+      "model_name": "Doğrusal Regresyon (OLS)",
+      "fs_label": "Ham Öznitelikler",
+      "n_features": 84,
+      "best_params": {},
+      "cv_rmse_mean": 14573.02588180638,
+      "cv_rmse_std": 981.4226734168317,
+      "train_rmse_mean": 14504.11462905616,
+      "overfit_rmse_gap": 68.91125275022023,
+      "cv_mae_mean": 7985.469000789459,
+      "cv_mae_std": 205.18418038670137,
+      "cv_r2_mean": 0.4248886706565706,
+      "cv_r2_std": 0.01743395095143209,
+      "train_r2_mean": 0.43214254329366736,
+      "cv_mape_mean": 413.8363955392836,
+      "cv_mape_std": 8.318352535633828,
+      "fit_time_s": 0.087,
+      "tuning_time_s": 0.08
+    },
+    {
+      "key": "ridge_all",
+      "category": "Temel",
+      "model_name": "Ridge Regresyon",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_rmse_mean": 10984.341616807831,
+      "cv_rmse_std": 686.8740801707994,
+      "train_rmse_mean": 10917.22124602923,
+      "overfit_rmse_gap": 67.12037077860077,
+      "cv_mae_mean": 5934.526276448627,
+      "cv_mae_std": 159.04429835759052,
+      "cv_r2_mean": 0.6725504083857795,
+      "cv_r2_std": 0.023959885041825953,
+      "train_r2_mean": 0.6782393883180402,
+      "cv_mape_mean": 271.426748097599,
+      "cv_mape_std": 5.332022258660627,
+      "fit_time_s": 0.041,
+      "tuning_time_s": 1.24
+    },
+    {
+      "key": "ridge_pca",
+      "category": "Temel",
+      "model_name": "Ridge Regresyon",
+      "fs_label": "PCA (%95 Varyans)",
+      "n_features": 14,
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "cv_rmse_mean": 14929.675253141071,
+      "cv_rmse_std": 891.1489731382544,
+      "train_rmse_mean": 14920.055363364416,
+      "overfit_rmse_gap": 9.619889776655327,
+      "cv_mae_mean": 8128.012956321019,
+      "cv_mae_std": 90.40658162519867,
+      "cv_r2_mean": 0.39588126940075086,
+      "cv_r2_std": 0.020938438455732424,
+      "train_r2_mean": 0.39906991965445726,
+      "cv_mape_mean": 427.8202469777734,
+      "cv_mape_std": 16.03902700115991,
+      "fit_time_s": 0.049,
+      "tuning_time_s": 0.84
+    },
+    {
+      "key": "log_ridge_all",
+      "category": "Temel",
+      "model_name": "Log-Ridge Regresyon",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "regressor__model__alpha": 300.0
+      },
+      "cv_rmse_mean": 10504.46892771759,
+      "cv_rmse_std": 781.2489514467304,
+      "train_rmse_mean": 10474.434057575985,
+      "overfit_rmse_gap": 30.034870141604188,
+      "cv_mae_mean": 4232.444386818951,
+      "cv_mae_std": 192.82185058735095,
+      "cv_r2_mean": 0.7007993367007149,
+      "cv_r2_std": 0.023266347479362706,
+      "train_r2_mean": 0.7037756939762446,
+      "cv_mape_mean": 81.05305435662731,
+      "cv_mape_std": 2.601700083092332,
+      "fit_time_s": 0.06,
+      "tuning_time_s": 1.21
+    },
+    {
+      "key": "log_ridge_filter",
+      "category": "Temel",
+      "model_name": "Log-Ridge Regresyon",
+      "fs_label": "Filtre: ANOVA F (k=25)",
+      "n_features": 25,
+      "best_params": {
+        "regressor__model__alpha": 100.0
+      },
+      "cv_rmse_mean": 10756.391954682138,
+      "cv_rmse_std": 652.2464252668036,
+      "train_rmse_mean": 10740.6724479489,
+      "overfit_rmse_gap": 15.719506733237722,
+      "cv_mae_mean": 4412.7558472828405,
+      "cv_mae_std": 156.97002919682967,
+      "cv_r2_mean": 0.6855540015082892,
+      "cv_r2_std": 0.0291172462977352,
+      "train_r2_mean": 0.6885438041694544,
+      "cv_mape_mean": 91.59742283409621,
+      "cv_mape_std": 2.7340185435111515,
+      "fit_time_s": 0.046,
+      "tuning_time_s": 1.23
+    },
+    {
+      "key": "log_ridge_lasso",
+      "category": "Temel",
+      "model_name": "Log-Ridge Regresyon",
+      "fs_label": "Gömülü: L1/Lasso",
+      "n_features": 30,
+      "best_params": {
+        "regressor__model__alpha": 300.0
+      },
+      "cv_rmse_mean": 10657.387715359826,
+      "cv_rmse_std": 974.5206457118448,
+      "train_rmse_mean": 10653.970204719348,
+      "overfit_rmse_gap": 3.4175106404782127,
+      "cv_mae_mean": 4284.59297466555,
+      "cv_mae_std": 221.4112654844871,
+      "cv_r2_mean": 0.6923725572291319,
+      "cv_r2_std": 0.030308492175920434,
+      "train_r2_mean": 0.6935806891525799,
+      "cv_mape_mean": 82.9849420964071,
+      "cv_mape_std": 1.9708071636242275,
+      "fit_time_s": 1.16,
+      "tuning_time_s": 35.59
+    },
+    {
+      "key": "knn_filter",
+      "category": "Temel",
+      "model_name": "k-NN Regresörü",
+      "fs_label": "Filtre: ANOVA F (k=25)",
+      "n_features": 25,
+      "best_params": {
+        "model__n_neighbors": 11,
+        "model__weights": "distance"
+      },
+      "cv_rmse_mean": 10417.40455313137,
+      "cv_rmse_std": 563.1248445474018,
+      "train_rmse_mean": 0.003776173234393601,
+      "overfit_rmse_gap": 10417.400776958135,
+      "cv_mae_mean": 4494.3953869343195,
+      "cv_mae_std": 109.09764362230949,
+      "cv_r2_mean": 0.7053177512164478,
+      "cv_r2_std": 0.020559690366958032,
+      "train_r2_mean": 0.9999999999999609,
+      "cv_mape_mean": 129.21860692428146,
+      "cv_mape_std": 3.6935117043467023,
+      "fit_time_s": 0.042,
+      "tuning_time_s": 2.34
+    },
+    {
+      "key": "dt_all",
+      "category": "Temel",
+      "model_name": "Regresyon Ağacı (DT)",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 10,
+        "model__min_samples_split": 20
+      },
+      "cv_rmse_mean": 9663.500691842653,
+      "cv_rmse_std": 257.7364873204874,
+      "train_rmse_mean": 8808.544502402327,
+      "overfit_rmse_gap": 854.9561894403269,
+      "cv_mae_mean": 4294.631623540335,
+      "cv_mae_std": 114.3313640875912,
+      "cv_r2_mean": 0.745661363826978,
+      "cv_r2_std": 0.022100809862797947,
+      "train_r2_mean": 0.7905070526315295,
+      "cv_mape_mean": 126.50203077783313,
+      "cv_mape_std": 3.9972165598364877,
+      "fit_time_s": 0.129,
+      "tuning_time_s": 8.53
+    },
+    {
+      "key": "rf_all",
+      "category": "Topluluk",
+      "model_name": "Rastgele Orman (RF)",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "model__max_depth": 12,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 5
+      },
+      "cv_rmse_mean": 9037.413646028663,
+      "cv_rmse_std": 321.8297881157442,
+      "train_rmse_mean": 6405.057596700778,
+      "overfit_rmse_gap": 2632.3560493278846,
+      "cv_mae_mean": 3989.481888228153,
+      "cv_mae_std": 93.62773769226541,
+      "cv_r2_mean": 0.7775467496782239,
+      "cv_r2_std": 0.021236436198100752,
+      "train_r2_mean": 0.8892012922086788,
+      "cv_mape_mean": 112.13382274643315,
+      "cv_mape_std": 4.2422812146772895,
+      "fit_time_s": 10.852,
+      "tuning_time_s": 82.34
+    },
+    {
+      "key": "rf_filter",
+      "category": "Topluluk",
+      "model_name": "Rastgele Orman (RF)",
+      "fs_label": "Filtre: ANOVA F (k=25)",
+      "n_features": 25,
+      "best_params": {
+        "model__max_depth": null,
+        "model__max_features": 0.6,
+        "model__min_samples_leaf": 5
+      },
+      "cv_rmse_mean": 9211.32136042075,
+      "cv_rmse_std": 325.8224144638863,
+      "train_rmse_mean": 6203.638506186883,
+      "overfit_rmse_gap": 3007.682854233867,
+      "cv_mae_mean": 4188.152482513198,
+      "cv_mae_std": 74.10059975041499,
+      "cv_r2_mean": 0.7689084788768209,
+      "cv_r2_std": 0.021809998161663402,
+      "train_r2_mean": 0.896071572687088,
+      "cv_mape_mean": 121.71213033495624,
+      "cv_mape_std": 4.777625012595656,
+      "fit_time_s": 10.944,
+      "tuning_time_s": 48.38
+    },
+    {
+      "key": "rf_lasso",
+      "category": "Topluluk",
+      "model_name": "Rastgele Orman (RF)",
+      "fs_label": "Gömülü: L1/Lasso",
+      "n_features": 30,
+      "best_params": {
+        "model__max_depth": 12,
+        "model__max_features": 0.6,
+        "model__min_samples_leaf": 2
+      },
+      "cv_rmse_mean": 8960.163141877918,
+      "cv_rmse_std": 293.22524470696607,
+      "train_rmse_mean": 6089.3324227191815,
+      "overfit_rmse_gap": 2870.8307191587364,
+      "cv_mae_mean": 3958.203785599531,
+      "cv_mae_std": 100.32987552011878,
+      "cv_r2_mean": 0.7814643038903524,
+      "cv_r2_std": 0.018580090491021654,
+      "train_r2_mean": 0.8997924601908316,
+      "cv_mape_mean": 110.27840201158104,
+      "cv_mape_std": 4.472813766970343,
+      "fit_time_s": 4.105,
+      "tuning_time_s": 82.69
+    },
+    {
+      "key": "hgb_all",
+      "category": "Topluluk",
+      "model_name": "Gradyan Artırma (HGB)",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "model__l2_regularization": 5.0,
+        "model__learning_rate": 0.05,
+        "model__max_leaf_nodes": 15,
+        "model__min_samples_leaf": 20
+      },
+      "cv_rmse_mean": 9055.063132067364,
+      "cv_rmse_std": 492.2029188638957,
+      "train_rmse_mean": 7656.2066006055775,
+      "overfit_rmse_gap": 1398.8565314617863,
+      "cv_mae_mean": 4051.669129873706,
+      "cv_mae_std": 144.53177259396452,
+      "cv_r2_mean": 0.7772552746526074,
+      "cv_r2_std": 0.01740340041902402,
+      "train_r2_mean": 0.8417063733891421,
+      "cv_mape_mean": 128.86036307275467,
+      "cv_mape_std": 10.411246510589809,
+      "fit_time_s": 0.28,
+      "tuning_time_s": 125.29
+    },
+    {
+      "key": "hgb_filter",
+      "category": "Topluluk",
+      "model_name": "Gradyan Artırma (HGB)",
+      "fs_label": "Filtre: ANOVA F (k=25)",
+      "n_features": 25,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_leaf_nodes": 15,
+        "model__min_samples_leaf": 20
+      },
+      "cv_rmse_mean": 9337.680379404346,
+      "cv_rmse_std": 382.19609037680675,
+      "train_rmse_mean": 7727.0755320997605,
+      "overfit_rmse_gap": 1610.6048473045857,
+      "cv_mae_mean": 4236.004472065492,
+      "cv_mae_std": 106.55227447497383,
+      "cv_r2_mean": 0.7630279607589563,
+      "cv_r2_std": 0.016022227377227943,
+      "train_r2_mean": 0.8386837367681588,
+      "cv_mape_mean": 134.61512582604664,
+      "cv_mape_std": 8.336661736893234,
+      "fit_time_s": 0.173,
+      "tuning_time_s": 5.11
+    },
+    {
+      "key": "et_all",
+      "category": "Topluluk",
+      "model_name": "Ekstra Ağaçlar (ET)",
+      "fs_label": "Tüm Öznitelikler (ÖM)",
+      "n_features": 93,
+      "best_params": {
+        "model__max_depth": null,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 5
+      },
+      "cv_rmse_mean": 8993.99048048665,
+      "cv_rmse_std": 376.17716402454937,
+      "train_rmse_mean": 6017.189712267535,
+      "overfit_rmse_gap": 2976.8007682191146,
+      "cv_mae_mean": 3934.974651258315,
+      "cv_mae_std": 116.24832400475722,
+      "cv_r2_mean": 0.780060935076514,
+      "cv_r2_std": 0.016744276014680325,
+      "train_r2_mean": 0.9022322524369057,
+      "cv_mape_mean": 106.52535350778628,
+      "cv_mape_std": 3.934560444154426,
+      "fit_time_s": 7.813,
+      "tuning_time_s": 64.71
+    }
+  ],
+  "test_metrics": {
+    "selected_key": "rf_lasso",
+    "selected_model": "Rastgele Orman (RF) [Gömülü: L1/Lasso]",
+    "selected_n_features": 30,
+    "selected_rmse": 8926.482145006436,
+    "selected_mae": 3876.341040244617,
+    "selected_medae": 1201.4857638063445,
+    "selected_r2": 0.8071418080628836,
+    "selected_mape": 100.97850308087641,
+    "dummy_rmse": 20327.068561357664,
+    "dummy_mae": 9951.13676510629,
+    "dummy_r2": -6.197286684450631e-05,
+    "dummy_mape": 490.64217025408936,
+    "rmse_reduction_vs_dummy_pct": 56.09,
+    "mae_reduction_vs_dummy_pct": 61.05
+  },
+  "error_analysis": {
+    "wage_tiers": {
+      "Düşük (≤2K €)": {
+        "n": 1791,
+        "mean_wage": 1139.6,
+        "mae": 1412.3,
+        "rmse": 3420.1,
+        "mape": 167.8,
+        "mean_bias": -1279.7
+      },
+      "Orta (2K–10K €)": {
+        "n": 1252,
+        "mean_wage": 5262.0,
+        "mae": 2315.6,
+        "rmse": 3523.6,
+        "mape": 43.5,
+        "mean_bias": -413.1
+      },
+      "Yüksek (10K–50K €)": {
+        "n": 672,
+        "mean_wage": 21833.3,
+        "mae": 8981.8,
+        "rmse": 12931.8,
+        "mape": 42.5,
+        "mean_bias": 556.9
+      },
+      "Elit (>50K €)": {
+        "n": 121,
+        "mean_wage": 97380.2,
+        "mae": 28143.1,
+        "rmse": 35996.5,
+        "mape": 31.1,
+        "mean_bias": 17287.0
+      }
+    },
+    "age_groups": {
+      "16-21": {
+        "n": 1028,
+        "mean_wage": 3540.5,
+        "mae": 1898.2,
+        "rmse": 5718.0,
+        "mape": 75.7
+      },
+      "22-25": {
+        "n": 1146,
+        "mean_wage": 8423.8,
+        "mae": 3599.8,
+        "rmse": 7581.2,
+        "mape": 99.5
+      },
+      "26-29": {
+        "n": 925,
+        "mean_wage": 13388.8,
+        "mae": 5212.6,
+        "rmse": 10809.0,
+        "mape": 111.4
+      },
+      "30-33": {
+        "n": 541,
+        "mean_wage": 13520.0,
+        "mae": 5705.7,
+        "rmse": 12022.4,
+        "mape": 115.1
+      },
+      "34+": {
+        "n": 196,
+        "mean_wage": 10672.7,
+        "mae": 4513.1,
+        "rmse": 10080.5,
+        "mape": 154.1
+      }
+    },
+    "nationality_groups": {
+      "Argentina": {
+        "n": 189,
+        "mean_wage": 13779.6,
+        "mae": 4675.0,
+        "rmse": 10584.9,
+        "mape": 90.9
+      },
+      "Diğer (158 Ülke)": {
+        "n": 2621,
+        "mean_wage": 8029.1,
+        "mae": 3666.3,
+        "rmse": 8436.8,
+        "mape": 117.9
+      },
+      "England": {
+        "n": 353,
+        "mean_wage": 9211.2,
+        "mae": 2969.1,
+        "rmse": 5820.0,
+        "mape": 63.0
+      },
+      "France": {
+        "n": 201,
+        "mean_wage": 13299.0,
+        "mae": 4330.9,
+        "rmse": 9679.5,
+        "mape": 48.0
+      },
+      "Germany": {
+        "n": 243,
+        "mean_wage": 8887.2,
+        "mae": 2918.6,
+        "rmse": 5990.0,
+        "mape": 58.6
+      },
+      "Spain": {
+        "n": 229,
+        "mean_wage": 14633.4,
+        "mae": 7637.3,
+        "rmse": 15971.3,
+        "mape": 66.1
+      }
+    },
+    "roles": {
+      "Kaleci": {
+        "n": 454,
+        "mean_wage": 6528.3,
+        "mae": 3224.5,
+        "rmse": 7679.4,
+        "mape": 101.3
+      },
+      "Saha Oyuncusu": {
+        "n": 3382,
+        "mean_wage": 9497.4,
+        "mae": 3963.8,
+        "rmse": 9080.9,
+        "mape": 100.9
+      }
+    }
+  },
+  "permutation_importance_top12": [
+    {
+      "feature": "overall",
+      "importance_mean": 16786.581638866726,
+      "importance_std": 291.9441691084983
+    },
+    {
+      "feature": "skill_ball_control",
+      "importance_mean": 690.3836519419162,
+      "importance_std": 53.49888730952188
+    },
+    {
+      "feature": "nationality_name",
+      "importance_mean": 544.6971398126354,
+      "importance_std": 55.99441516388664
+    },
+    {
+      "feature": "age",
+      "importance_mean": 299.9392438179684,
+      "importance_std": 63.096644084371576
+    },
+    {
+      "feature": "goalkeeping_handling",
+      "importance_mean": 125.87677881668279,
+      "importance_std": 91.77760532310013
+    },
+    {
+      "feature": "goalkeeping_reflexes",
+      "importance_mean": 73.12537926460519,
+      "importance_std": 69.17226030206129
+    },
+    {
+      "feature": "goalkeeping_diving",
+      "importance_mean": 72.32851737311248,
+      "importance_std": 66.1939583141157
+    },
+    {
+      "feature": "goalkeeping_kicking",
+      "importance_mean": 70.32060823659522,
+      "importance_std": 82.55212710703942
+    },
+    {
+      "feature": "goalkeeping_positioning",
+      "importance_mean": 64.42439104191689,
+      "importance_std": 59.33044126225122
+    },
+    {
+      "feature": "potential",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "weight_kg",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "height_cm",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    }
+  ],
+  "log_ridge_top10_coefs": [
+    {
+      "feature": "num__overall_sq",
+      "coef": 0.7439306828830906,
+      "abs_coef": 0.7439306828830906
+    },
+    {
+      "feature": "cat__nationality_name_Saudi Arabia",
+      "coef": 0.621819535580992,
+      "abs_coef": 0.621819535580992
+    },
+    {
+      "feature": "cat__nationality_name_China PR",
+      "coef": 0.4774175606700757,
+      "abs_coef": 0.4774175606700757
+    },
+    {
+      "feature": "cat__nationality_name_England",
+      "coef": 0.4168982526307518,
+      "abs_coef": 0.4168982526307518
+    },
+    {
+      "feature": "cat__nationality_name_Bolivia",
+      "coef": -0.3298142326609214,
+      "abs_coef": 0.3298142326609214
+    },
+    {
+      "feature": "cat__nationality_name_Peru",
+      "coef": -0.32187341523839025,
+      "abs_coef": 0.32187341523839025
+    },
+    {
+      "feature": "cat__nationality_name_Paraguay",
+      "coef": -0.3205180460412462,
+      "abs_coef": 0.3205180460412462
+    },
+    {
+      "feature": "cat__nationality_name_Mexico",
+      "coef": 0.31671211032562147,
+      "abs_coef": 0.31671211032562147
+    },
+    {
+      "feature": "cat__nationality_name_Venezuela",
+      "coef": -0.29800400515694814,
+      "abs_coef": 0.29800400515694814
+    },
+    {
+      "feature": "cat__nationality_name_Ecuador",
+      "coef": -0.29035457430584977,
+      "abs_coef": 0.29035457430584977
+    }
+  ]
+}
