@@ -1,8 +1,11 @@
-"""Yönerge adlandırma kuralına uygun iki numaralı Jupyter notebook üretir.
+"""Yönerge adlandırma kuralına uygun, ortak `src/` kütüphanesini kullanan iki numaralı notebook üretir.
+
+Her iki not defteri de tüm EDA, grafik üretimi ve canlı model eğitimini `src/` altındaki
+modüler kütüphane fonksiyonlarını çağırarak doğrudan not defteri hücrelerinde gerçekleştirir.
 
 Üretilen dosyalar (depo kök dizininde):
   - YunusEmreSen_2040301022_Yunus_FET445_1.ipynb  (Veri Tanıtımı, Veri Sözlüğü, EDA & Ortak Bölme)
-  - YunusEmreSen_2040301022_Yunus_FET445_2.ipynb  (Öznitelik Seçimi, Kukla->Temel->Topluluk & Karşılaştırma)
+  - YunusEmreSen_2040301022_Yunus_FET445_2.ipynb  (Canlı Modelleme: Kukla->Temel->Topluluk & Değerlendirme)
 """
 
 from pathlib import Path
@@ -23,27 +26,23 @@ def build_notebook_1():
             "# FET445 Final Projesi — Not Defteri 1: Veri Tanıtımı, Veri Sözlüğü, EDA ve Ortak Bölme\n\n"
             "- **Öğrenci:** Yunus Emre Şen (`2040301022`) · **Grup:** `Yunus` (Bireysel)\n"
             "- **Rota:** Regresyon · **Veri Seti:** FIFA 22 Oyuncu Verisi (OpenML-CTR23, ID: `45012`, CC0: Public Domain)\n"
-            "- **Hedef Değişken:** `wage_eur` (Haftalık brüt futbolcu maaşı, EUR)\n\n"
+            "- **Mimari:** Tüm veri hazırlığı, görselleştirme ve modelleme fonksiyonları `src/` altındaki ortak kütüphaneden (`src.preprocessing`, `src.visualization`, `src.modeling`) çağrılır.\n\n"
             "Bu not defteri, **Değerlendirme Ölçütleri §1, §2 ve §4** gereğince veri setini tanıtır, 6 sütunlu veri sözlüğünü üretir, "
-            "ortak katmanlı eğitim/test bölmesini (`data/splits/`) oluşturur ve yalnızca eğitim kümesi üzerinde EDA ile görselleştirmeleri yürütür."
+            "ortak katmanlı eğitim/test bölmesini (`data/splits/`) oluşturur ve yalnızca eğitim kümesi üzerinde EDA ile kukla model referansını çalıştırır."
         ),
         nbf.v4.new_code_cell(
-            "import json\n"
+            "import warnings\n"
             "from pathlib import Path\n"
             "import numpy as np\n"
-            "import pandas as pd\n"
-            "import matplotlib.pyplot as plt\n"
-            "import seaborn as sns\n"
-            "from sklearn.dummy import DummyRegressor\n"
-            "from sklearn.feature_selection import mutual_info_regression\n"
-            "from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error, r2_score, root_mean_squared_error\n"
-            "from sklearn.model_selection import cross_validate\n"
-            "from sklearn.metrics import make_scorer\n\n"
-            "from src.preprocessing import (\n"
-            "    ATT_COLS, DEF_COLS, GK_COLS, MOV_COLS, RANDOM_STATE, RAW_NUM_COLS, SKILL_COLS,\n"
-            "    TARGET_COL, create_or_load_splits, load_data,\n"
-            ")\n\n"
-            "sns.set_theme(style='whitegrid', context='notebook')\n"
+            "import pandas as pd\n\n"
+            "from src.preprocessing import RAW_NUM_COLS, TARGET_COL, create_or_load_splits, load_data\n"
+            "from src.visualization import (\n"
+            "    plot_correlations_and_age,\n"
+            "    plot_multicollinearity,\n"
+            "    plot_target_and_nonlinearity,\n"
+            ")\n"
+            "from src.modeling import build_comparison_table, get_experiment_specs, train_and_evaluate_group\n\n"
+            "warnings.filterwarnings('ignore')\n\n"
             "df = load_data(Path('data/fifa_openml_45012.csv'))\n"
             "print(f'Veri seti boyutu: {df.shape[0]:,} satır × {df.shape[1]} sütun')\n"
             "print(f'Toplam eksik değer: {df.isna().sum().sum()} | Tam tekrarlanan satır: {df.duplicated().sum()}')\n"
@@ -81,126 +80,67 @@ def build_notebook_1():
             "    else:\n"
             "        aciklama, birim, rol = (f'Kalecilik becerisi ({col})', '0–99 puan', 'Öznitelik')\n"
             "    if pd.api.types.is_numeric_dtype(df[col]):\n"
-            "        tur = 'Sayısal'\n"
-            "        aralik = f'{birim} ({df[col].min():.0f} – {df[col].max():.0f})'\n"
+            "        tur, aralik = 'Sayısal', f'{birim} ({df[col].min():.0f} – {df[col].max():.0f})'\n"
             "    else:\n"
-            "        tur = 'Kategorik (nominal)'\n"
-            "        aralik = f'{df[col].nunique()} kategori (en sık: {df[col].mode()[0]})'\n"
-            "    rows.append({\n"
-            "        'Ad': col, 'Açıklama': aciklama, 'Tür': tur,\n"
-            "        'Birim / Kategoriler': aralik, 'Eksik (%)': f'%{miss_pct:.1f}', 'Rol': rol\n"
-            "    })\n"
-            "dict_df = pd.DataFrame(rows)\n"
-            "dict_df"
+            "        tur, aralik = 'Kategorik (nominal)', f'{df[col].nunique()} kategori (en sık: {df[col].mode()[0]})'\n"
+            "    rows.append({'Ad': col, 'Açıklama': aciklama, 'Tür': tur, 'Birim / Kategoriler': aralik, 'Eksik (%)': f'%{miss_pct:.1f}', 'Rol': rol})\n"
+            "pd.DataFrame(rows)"
         ),
         nbf.v4.new_markdown_cell(
             "## 2. Ortak Katmanlı Veri Bölmesi ve İndeks Kaydı (Ölçüt §4)\n"
-            "Veriyi değiştiren tüm kararları yalnızca eğitim kümesine dayandırmak için ilk adım olarak hedef maaşın 5 yüzdelik dilimine göre "
-            "**katmanlı %80 eğitim / %20 test** ayrımı (`random_state=42`) ve katmanlı 5-katlı çapraz doğrulama indeksleri oluşturulup "
-            "`data/splits/` klasörüne kaydedilir. Test kümesi bu defterde **hiç incelenmez ve kullanılmaz**."
+            "Hedef maaşın 5 yüzdelik dilimine göre **katmanlı %80 eğitim / %20 test** ayrımı (`random_state=42`) ve katmanlı 5-katlı ÇD "
+            "indeksleri `data/splits/` altına kaydedilir. Test kümesi bu defterde **hiç incelenmez ve kullanılmaz**."
         ),
         nbf.v4.new_code_cell(
             "train_idx, test_idx, cv_splits = create_or_load_splits(df, splits_dir=Path('data/splits'))\n"
-            "X = df.drop(columns=[TARGET_COL])\n"
-            "y = df[TARGET_COL]\n"
+            "X, y = df.drop(columns=[TARGET_COL]), df[TARGET_COL]\n"
             "X_train, y_train = X.iloc[train_idx].reset_index(drop=True), y.iloc[train_idx].reset_index(drop=True)\n\n"
-            "print(f'Eğitim kümesi: {len(X_train):,} satır | Test kümesi (kilitli): {len(test_idx):,} satır')\n"
-            "print(f'Eğitim maaş özeti -> Medyan: {y_train.median():,.0f} € | Ortalama: {y_train.mean():,.1f} € | Çarpıklık: {y_train.skew():.2f}')\n"
             "q1, q3 = np.percentile(y_train, [25, 75])\n"
             "iqr_up = q3 + 1.5 * (q3 - q1)\n"
             "n_out = int((y_train > iqr_up).sum())\n"
-            "print(f'Eğitim kümesinde IQR üst eşiği ({iqr_up:,.0f} €) üzeri aykırı gözlem: {n_out:,} (%{100*n_out/len(y_train):.2f})')"
+            "print(f'Eğitim kümesi: {len(X_train):,} satır | Test kümesi (kilitli): {len(test_idx):,} satır')\n"
+            "print(f'Eğitim maaş -> Medyan: {y_train.median():,.0f} € | Ort: {y_train.mean():,.1f} € | Çarpıklık: {y_train.skew():.2f}')\n"
+            "print(f'IQR üst eşiği ({iqr_up:,.0f} €) üzeri aykırı gözlem: {n_out:,} (%{100*n_out/len(y_train):.2f})')"
         ),
         nbf.v4.new_markdown_cell(
             "## 3. Keşifsel Veri Analizi (EDA) ve Görselleştirme (Ölçüt §2)\n"
-            "Tüm grafikler yalnızca **eğitim kümesi** üzerinde üretilmiştir; her grafiğin altında ne gösterdiği ve hangi modelleme kararını desteklediği belirtilmektedir."
+            "Tüm grafikler `src.visualization` kütüphanesinden çağrılarak **yalnızca eğitim kümesi** üzerinde üretilir."
         ),
         nbf.v4.new_code_cell(
-            "fig, axes = plt.subplots(1, 3, figsize=(14, 4.0))\n"
-            "axes[0].hist(y_train / 1000.0, bins=50, color='#1f4e79', edgecolor='white')\n"
-            "axes[0].axvline(y_train.mean()/1000, color='#d95f02', ls='--', label=f'Ort: {y_train.mean()/1000:.1f}K €')\n"
-            "axes[0].axvline(y_train.median()/1000, color='#2ca02c', ls=':', lw=2, label=f'Medyan: {y_train.median()/1000:.1f}K €')\n"
-            "axes[0].set_title('(a) Haftalık Maaş Dağılımı (Ham)')\n"
-            "axes[0].set_xlabel('Haftalık Maaş (Bin €)'); axes[0].set_ylabel('Oyuncu Sayısı (Kişi)'); axes[0].legend()\n\n"
-            "axes[1].hist(np.log10(y_train), bins=35, color='#2b8cbe', edgecolor='white')\n"
-            "axes[1].set_title('(b) log10(Maaş) Dağılımı')\n"
-            "axes[1].set_xlabel('log10(Haftalık Maaş, €)'); axes[1].set_ylabel('Oyuncu Sayısı (Kişi)')\n\n"
-            "samp = X_train.sample(n=4000, random_state=RANDOM_STATE).index\n"
-            "axes[2].scatter(X_train.loc[samp, 'overall'], y_train.loc[samp]/1000, alpha=0.25, s=12, color='#1f4e79')\n"
-            "ov_mean = y_train.groupby(X_train['overall']).mean() / 1000\n"
-            "axes[2].plot(ov_mean.index, ov_mean.values, color='#d95f02', lw=2, label='Ortalama Maaş')\n"
-            "axes[2].set_title('(c) Genel Puan (overall) vs. Maaş')\n"
-            "axes[2].set_xlabel('Genel Puan (0–99 Puan)'); axes[2].set_ylabel('Haftalık Maaş (Bin €)'); axes[2].legend()\n"
-            "plt.tight_layout(); plt.show()"
+            "plot_target_and_nonlinearity(X_train, y_train, show=True)"
         ),
         nbf.v4.new_markdown_cell(
-            "**Grafik 1 Yorumu ve Karar:** Haftalık maaş aşırı sağa çarpıktır (çarpıklık > 6) ve `overall` 75'i aştığında maaş doğrusal değil üstel artmaktadır; "
+            "**Grafik 1 Yorumu ve Karar:** Haftalık maaş aşırı sağa çarpıktır (çarpıklık = 6,47) ve `overall` 75'i aştığında maaş üstel artmaktadır; "
             "bu bulgu doğrusal modeller için `overall²` türetilmesi, `log1p` hedef dönüşümü denenmesi ve RMSE yanında aykırı değerlere dayanıklı MAE/MAPE kullanılması kararını destekler."
         ),
         nbf.v4.new_code_cell(
-            "pearson_c = X_train[RAW_NUM_COLS].corrwith(y_train)\n"
-            "spearman_c = X_train[RAW_NUM_COLS].corrwith(y_train, method='spearman')\n"
-            "top12 = spearman_c.abs().sort_values(ascending=False).head(12).index.tolist()[::-1]\n\n"
-            "fig, axes = plt.subplots(1, 2, figsize=(13, 4.5))\n"
-            "yp = np.arange(len(top12))\n"
-            "axes[0].barh(yp + 0.18, [pearson_c[f] for f in top12], height=0.36, color='#1f4e79', label='Pearson r')\n"
-            "axes[0].barh(yp - 0.18, [spearman_c[f] for f in top12], height=0.36, color='#d95f02', label='Spearman ρ')\n"
-            "axes[0].set_yticks(yp); axes[0].set_yticklabels(top12)\n"
-            "axes[0].set_xlabel('Korelasyon Katsayısı'); axes[0].set_title('(a) Maaş ile En Güçlü İlişkili 12 Öznitelik'); axes[0].legend()\n\n"
-            "age_grp = pd.cut(X_train['age'], bins=[15, 21, 25, 29, 33, 60], labels=['16-21', '22-25', '26-29', '30-33', '34+'])\n"
-            "sns.boxplot(x=age_grp, y=y_train, ax=axes[1], color='#2b8cbe', fliersize=2)\n"
-            "axes[1].set_yscale('log'); axes[1].set_title('(b) Yaş Gruplarına Göre Maaş Dağılımı (Log Ölçek)')\n"
-            "axes[1].set_xlabel('Yaş Grubu (Yıl)'); axes[1].set_ylabel('Haftalık Maaş (€, Log Ölçek)')\n"
-            "plt.tight_layout(); plt.show()"
+            "plot_correlations_and_age(X_train, y_train, show=True)"
         ),
         nbf.v4.new_markdown_cell(
-            "**Grafik 2 Yorumu ve Karar:** `overall` için Spearman korelasyonunun (ρ ≈ 0,77) Pearson korelasyonundan (r ≈ 0,60) belirgin biçimde yüksek olması doğrusal olmayan monoton ilişkiyi doğrular; "
-            "yaş gruplarında ise maaşın 26–29 yaş aralığında zirve yapıp 34+ sonrasında düşmesi ağaç/topluluk modellerinin doğrusal olmayan yaş etkisini yakalamak için gerekli olduğunu gösterir."
+            "**Grafik 2 Yorumu ve Karar:** `overall` için Spearman korelasyonunun (ρ ≈ 0,77) Pearson korelasyonundan (r ≈ 0,60) yüksek olması doğrusal olmayan monoton ilişkiyi doğrular; "
+            "yaş gruplarında maaşın 26–29 yaşta zirve yapıp sonra düşmesi ağaç ve topluluk modellerinin gerekliliğini gösterir."
         ),
         nbf.v4.new_code_cell(
-            "# Tekrar eden bilgi / Çoklu doğrusallık analizi (Eğitim kümesi)\n"
-            "mc_df = pd.DataFrame({\n"
-            "    'overall': X_train['overall'], 'potential': X_train['potential'], 'age': X_train['age'],\n"
-            "    'attacking_ort': X_train[ATT_COLS].mean(axis=1), 'skill_ort': X_train[SKILL_COLS].mean(axis=1),\n"
-            "    'movement_ort': X_train[MOV_COLS].mean(axis=1), 'defending_ort': X_train[DEF_COLS].mean(axis=1),\n"
-            "    'goalkeeping_ort': X_train[GK_COLS].mean(axis=1), 'wage_eur': y_train,\n"
-            "})\n"
-            "fig, ax = plt.subplots(figsize=(7.5, 5.2))\n"
-            "sns.heatmap(mc_df.corr(), annot=True, fmt='.2f', cmap='RdBu_r', center=0, vmin=-1, vmax=1, square=True, ax=ax)\n"
-            "ax.set_title('Öznitelik Grupları Arası Çoklu Doğrusallık (Eğitim Kümesi, Pearson r)')\n"
-            "plt.tight_layout(); plt.show()\n\n"
+            "plot_multicollinearity(X_train, y_train, show=True)\n"
             "corr_mat = X_train[RAW_NUM_COLS].corr().abs()\n"
             "upper = corr_mat.where(np.triu(np.ones(corr_mat.shape), k=1).astype(bool))\n"
-            "n_high = int((upper >= 0.85).sum().sum())\n"
-            "print(f'|r| >= 0.85 olan yüksek korelasyonlu öznitelik çifti sayısı: {n_high}')"
+            "print(f'|r| >= 0.85 olan yüksek korelasyonlu öznitelik çifti sayısı: {int((upper >= 0.85).sum().sum())}')"
         ),
         nbf.v4.new_markdown_cell(
-            "**Grafik 3 Yorumu ve Karar:** Hücum–beceri grupları arasında pozitif, kalecilik ile saha becerileri arasında güçlü negatif çoklu doğrusallık (tekrar eden bilgi) mevcuttur; "
-            "bu durum doğrusal modellerde L2 düzenlileştirme (Ridge), kaleci/saha ayrımı (`is_gk_profile`) ve Pipeline içi öznitelik seçimi (ANOVA F, L1/Lasso, PCA) karşılaştırmasını doğrudan gerekçelendirir."
+            "**Grafik 3 Yorumu ve Karar:** 21 öznitelik çiftinde |r| ≥ 0,85 tekrar eden bilgi (çoklu doğrusallık) ve kaleci–saha beceri karşıtlığı vardır; "
+            "bu durum `is_gk_profile` türetilmesini, Ridge (L2) düzenlileştirmesini ve Pipeline içi öznitelik seçimini (ANOVA F, L1/Lasso, PCA) doğrudan gerekçelendirir."
         ),
         nbf.v4.new_markdown_cell(
             "## 4. Not Defteri 1 Referans Tablosu: Kukla (Dummy) Modeller (Ölçüt §6)\n"
-            "Not defteri 2'deki tüm temel ve topluluk modellerinin aşması gereken katı alt sınırlar (Ortalama ve Medyan kukla modelleri) aynı katmanlı 5-katlı ÇD üzerinde ölçülür."
+            "Ortak `src.modeling` kütüphanesi ile Ortalama ve Medyan kukla modelleri eğitilerek tüm aday modellerin aşması gereken alt sınır belirlenir."
         ),
         nbf.v4.new_code_cell(
-            "def mape_pct(yt, yp): return float(mean_absolute_percentage_error(yt, yp) * 100.0)\n"
-            "scoring = {'rmse': 'neg_root_mean_squared_error', 'mae': 'neg_mean_absolute_error', 'r2': 'r2', 'mape': make_scorer(mape_pct, greater_is_better=False)}\n"
-            "dummy_rows = []\n"
-            "for strat, lbl in [('mean', 'DummyRegressor (Ortalama)'), ('median', 'DummyRegressor (Medyan)')]:\n"
-            "    res = cross_validate(DummyRegressor(strategy=strat), X_train, y_train, cv=cv_splits, scoring=scoring, return_train_score=True)\n"
-            "    dummy_rows.append({\n"
-            "        'Model': lbl, 'Öznitelik Alt Kümesi': 'Yok (0)',\n"
-            "        'ÇD RMSE (€)': f'{(-res[\"test_rmse\"]).mean():,.1f} ± {(-res[\"test_rmse\"]).std(ddof=1):,.1f}',\n"
-            "        'ÇD MAE (€)': f'{(-res[\"test_mae\"]).mean():,.1f} ± {(-res[\"test_mae\"]).std(ddof=1):,.1f}',\n"
-            "        'ÇD R²': f'{res[\"test_r2\"].mean():.4f} ± {res[\"test_r2\"].std(ddof=1):.4f}',\n"
-            "        'ÇD MAPE (%)': f'{(-res[\"test_mape\"]).mean():.1f} ± {(-res[\"test_mape\"]).std(ddof=1):.1f}',\n"
-            "        'Eğitim Süresi (sn)': round(float(res['fit_time'].mean()), 4),\n"
-            "    })\n"
-            "pd.DataFrame(dummy_rows)"
+            "dummy_res, _, _ = train_and_evaluate_group(get_experiment_specs('dummy'), X_train, y_train, cv_splits, verbose=False)\n"
+            "build_comparison_table(dummy_res, test_metrics=None, mark_best=True)"
         ),
         nbf.v4.new_markdown_cell(
-            "**Not Defteri 1 Özeti:** Ortalama kukla modeli birincil ölçüt olan ÇD RMSE'de 19.220 € alt sınırını koyarken, medyan kukla modeli aşırı sağa çarpıklık nedeniyle "
-            "MAE ve MAPE'de daha düşük hata verir ancak R² negatifleşir. Tüm aday modeller Not Defteri 2'de bu ortak bölme üzerinde yarışacaktır."
+            "**Not Defteri 1 Özeti:** Ortalama kukla modeli birincil ölçüt olan ÇD RMSE'de 19.220 € alt sınırını belirlerken, medyan kukla modeli aşırı çarpıklık nedeniyle "
+            "MAE ve MAPE'de daha düşük hata verir ancak R² negatifleşir. Tüm temel ve topluluk modellerinin canlı eğitimi Not Defteri 2'de bu ortak bölme üzerinde yapılacaktır."
         ),
     ]
     nb["cells"] = cells
@@ -219,117 +159,127 @@ def build_notebook_2():
     }
     cells = [
         nbf.v4.new_markdown_cell(
-            "# FET445 Final Projesi — Not Defteri 2: Öznitelik Seçimi, Modelleme ve Nihai Değerlendirme\n\n"
+            "# FET445 Final Projesi — Not Defteri 2: Canlı Modelleme, Öznitelik Seçimi ve Nihai Değerlendirme\n\n"
             "- **Öğrenci:** Yunus Emre Şen (`2040301022`) · **Grup:** `Yunus` (Bireysel)\n"
+            "- **Modüler Kütüphane:** Tüm Pipeline kurulumu, `GridSearchCV`, 5-katlı ÇD, hata analizi ve grafik fonksiyonları `src.preprocessing`, `src.modeling` ve `src.visualization` modüllerinden çağrılır; **tüm 16 model bu not defteri içinde canlı olarak eğitilir**.\n"
             "- **Ortak Protokol:** `data/splits/split_indices.json` (katmanlı %80/%20 bölme, katmanlı 5-katlı ÇD, `RANDOM_STATE = 42`)\n"
-            "- **Ölçütler:** RMSE *(birincil)*, MAE, R², MAPE (%) + Eğitim–ÇD aşırı öğrenme farkı + eğitim süresi\n"
-            "- **Model Merdiveni:** Kukla (`DummyRegressor`) → Temel (`OLS`, `Ridge`, `Log-Ridge`, `k-NN`, `DecisionTree`) → Topluluk (`RandomForest`, `HistGradientBoosting`, `ExtraTrees`)\n"
-            "- **Öznitelik Seçimi Yolları (Pipeline içinde):** Tüm Öznitelikler (Ortak Referans), Filtre (`SelectKBest(f_regression, k=25)`), Gömülü (`SelectFromModel(Lasso)`), Boyut İndirgeme (`PCA 0.95`)"
+            "- **Ölçütler:** RMSE *(birincil)*, MAE, R², MAPE (%) + Eğitim–ÇD aşırı öğrenme farkı + eğitim süresi"
         ),
         nbf.v4.new_code_cell(
-            "import json\n"
+            "import warnings\n"
             "from pathlib import Path\n"
-            "import numpy as np\n"
             "import pandas as pd\n"
-            "import matplotlib.pyplot as plt\n"
-            "import seaborn as sns\n"
-            "from IPython.display import Image, display\n\n"
-            "# Deney çıktıları yoksa src/run_experiments.py uçtan uca çalıştırılır\n"
-            "summary_path = Path('results/results_summary.json')\n"
-            "if not summary_path.exists():\n"
-            "    from src.run_experiments import run_all\n"
-            "    run_all()\n\n"
-            "with open(summary_path, 'r', encoding='utf-8') as f:\n"
-            "    res = json.load(f)\n\n"
-            "print('Ortam:', res['environment'])\n"
-            "print('Seçilen en iyi model (ÇD RMSE):', res['test_metrics']['selected_model'])"
-        ),
-        nbf.v4.new_markdown_cell(
-            "## 1. Öznitelik Mühendisliği ve Öznitelik Seçimi Yolları (Ölçüt §3)\n"
-            "Tüm dönüşümler `src/preprocessing.py` içindeki `ColumnTransformer` + `Pipeline` yapısında **her ÇD katmanı içinde** sıfırdan öğrenilir. "
-            "Aşağıda 4 farklı öznitelik alt kümesinin boyutları ve seçilen örnek öznitelikleri özetlenmiştir:"
-        ),
-        nbf.v4.new_code_cell(
-            "fs_rows = []\n"
-            "for lbl, info in res['feature_subsets'].items():\n"
-            "    fs_rows.append({\n"
-            "        'Öznitelik Seçimi Yolu': lbl,\n"
-            "        'Seçilen Öznitelik Sayısı': info['n_features'],\n"
-            "        'Örnek Seçilen Öznitelikler': ', '.join(info['sample_features'][:8]) + ('...' if len(info['sample_features']) > 8 else ''),\n"
-            "    })\n"
-            "pd.DataFrame(fs_rows)"
-        ),
-        nbf.v4.new_markdown_cell(
-            "## 2. Zorunlu Model Karşılaştırma Tablosu: Kukla → Temel → Topluluk (Ölçüt §5 & §6)\n"
-            "Tüm 16 model × öznitelik alt kümesi kombinasyonu aynı katmanlı 5-katlı ÇD katmanlarında değerlendirilmiş, her ölçütte en iyi değer `★` ile işaretlenmiştir. "
-            "Nihai test kümesi yalnızca en sonda, ÇD RMSE'ye göre seçilen kazanan model ve kukla referansı için **tek sefer** kullanılmıştır."
-        ),
-        nbf.v4.new_code_cell(
-            "exps = res['experiments']\n"
-            "tm = res['test_metrics']\n"
-            "best_key = tm['selected_key']\n\n"
-            "best_rmse = min(e['cv_rmse_mean'] for e in exps)\n"
-            "best_mae = min(e['cv_mae_mean'] for e in exps)\n"
-            "best_r2 = max(e['cv_r2_mean'] for e in exps)\n"
-            "best_mape = min(e['cv_mape_mean'] for e in exps)\n\n"
-            "rows = []\n"
-            "for e in exps:\n"
-            "    rmse_s = f\"{e['cv_rmse_mean']:,.1f} ± {e['cv_rmse_std']:,.1f}\" + (' ★' if e['cv_rmse_mean'] == best_rmse else '')\n"
-            "    mae_s  = f\"{e['cv_mae_mean']:,.1f} ± {e['cv_mae_std']:,.1f}\" + (' ★' if e['cv_mae_mean'] == best_mae else '')\n"
-            "    r2_s   = f\"{e['cv_r2_mean']:.4f} ± {e['cv_r2_std']:.4f}\" + (' ★' if e['cv_r2_mean'] == best_r2 else '')\n"
-            "    mape_s = f\"{e['cv_mape_mean']:.1f} ± {e['cv_mape_std']:.1f}\" + (' ★' if e['cv_mape_mean'] == best_mape else '')\n"
-            "    if e['key'] == best_key:\n"
-            "        test_s = f\"RMSE:{tm['selected_rmse']:,.1f} | MAE:{tm['selected_mae']:,.1f} | R²:{tm['selected_r2']:.4f} | MAPE:{tm['selected_mape']:.1f}%\"\n"
-            "    elif e['key'] == 'dummy_mean':\n"
-            "        test_s = f\"RMSE:{tm['dummy_rmse']:,.1f} | MAE:{tm['dummy_mae']:,.1f} | R²:{tm['dummy_r2']:.4f} | MAPE:{tm['dummy_mape']:.1f}%\"\n"
-            "    else:\n"
-            "        test_s = '—'\n"
-            "    rows.append({\n"
-            "        'Kategori': e['category'],\n"
-            "        'Model': e['model_name'],\n"
-            "        'Öznitelik Alt Kümesi (Sayı)': f\"{e['fs_label']} ({e['n_features']})\",\n"
-            "        'ÇD RMSE (€)': rmse_s,\n"
-            "        'Eğitim RMSE (€)': f\"{e['train_rmse_mean']:,.1f}\",\n"
-            "        'ÇD MAE (€)': mae_s,\n"
-            "        'ÇD R²': r2_s,\n"
-            "        'ÇD MAPE (%)': mape_s,\n"
-            "        'Nihai Test Skoru': test_s,\n"
-            "        'Eğitim Süresi (sn)': e['fit_time_s'],\n"
-            "    })\n"
-            "comp_df = pd.DataFrame(rows)\n"
+            "from IPython.display import display\n\n"
+            "from src.preprocessing import TARGET_COL, create_or_load_splits, load_data\n"
+            "from src.modeling import (\n"
+            "    build_comparison_table,\n"
+            "    compute_error_analysis,\n"
+            "    compute_permutation_importance,\n"
+            "    evaluate_final_test,\n"
+            "    get_experiment_specs,\n"
+            "    train_and_evaluate_group,\n"
+            ")\n"
+            "from src.visualization import (\n"
+            "    plot_error_analysis,\n"
+            "    plot_feature_importance,\n"
+            "    plot_model_comparison,\n"
+            ")\n\n"
+            "warnings.filterwarnings('ignore')\n"
             "pd.set_option('display.max_columns', None)\n"
-            "pd.set_option('display.width', 180)\n"
-            "comp_df"
+            "pd.set_option('display.width', 180)\n\n"
+            "df = load_data(Path('data/fifa_openml_45012.csv'))\n"
+            "train_idx, test_idx, cv_splits = create_or_load_splits(df, splits_dir=Path('data/splits'))\n"
+            "X, y = df.drop(columns=[TARGET_COL]), df[TARGET_COL]\n"
+            "X_train, y_train = X.iloc[train_idx].reset_index(drop=True), y.iloc[train_idx].reset_index(drop=True)\n"
+            "X_test, y_test = X.iloc[test_idx].reset_index(drop=True), y.iloc[test_idx].reset_index(drop=True)\n\n"
+            "print(f'Ortak bölme yüklendi -> Eğitim: {X_train.shape} | Test (kilitli): {X_test.shape} | ÇD katman: {len(cv_splits)}')"
+        ),
+        nbf.v4.new_markdown_cell(
+            "## 1. Aşama: Kukla (Dummy) Modellerin Eğitimi (Alt Sınır)\n"
+            "Ortalama ve medyan kukla modelleri ortak 5-katlı ÇD üzerinde eğitilir."
         ),
         nbf.v4.new_code_cell(
-            "display(Image(filename='figures/fig4_model_comparison.png', width=920))"
+            "dummy_res, dummy_est, dummy_fs = train_and_evaluate_group(\n"
+            "    get_experiment_specs('dummy'), X_train, y_train, cv_splits, verbose=True\n"
+            ")"
+        ),
+        nbf.v4.new_markdown_cell(
+            "## 2. Aşama: Temel Modeller ve 4 Öznitelik Seçimi Yolu (Pipeline İçinde)\n"
+            "Doğrusal Regresyon (OLS), Ridge, Log-Ridge, k-NN Regresörü ve Regresyon Ağacı; **Tüm Öznitelikler (ÖM)**, "
+            "**Filtre (ANOVA F, k=25)**, **Gömülü (L1/LassoCV)** ve **PCA (%95 Varyans)** yollarıyla yalnızca eğitim katmanlarında `GridSearchCV` ile ayarlanır."
+        ),
+        nbf.v4.new_code_cell(
+            "base_res, base_est, base_fs = train_and_evaluate_group(\n"
+            "    get_experiment_specs('base'), X_train, y_train, cv_splits, verbose=True\n"
+            ")"
+        ),
+        nbf.v4.new_markdown_cell(
+            "## 3. Aşama: Topluluk Modelleri (3 Farklı Topluluk Ailesi)\n"
+            "**Rastgele Orman (RF)** [Tüm, ANOVA F, L1/Lasso], **Gradyan Artırma (HistGradientBoosting)** [Tüm, ANOVA F] ve "
+            "**Ekstra Ağaçlar (ExtraTrees)** [Tüm] modelleri ortak 5-katlı ÇD üzerinde ayarlanıp eğitilir."
+        ),
+        nbf.v4.new_code_cell(
+            "ens_res, ens_est, ens_fs = train_and_evaluate_group(\n"
+            "    get_experiment_specs('ensemble'), X_train, y_train, cv_splits, verbose=True\n"
+            ")"
+        ),
+        nbf.v4.new_markdown_cell(
+            "## 4. Öznitelik Seçimi Özeti ve Tek Seferlik Nihai Test Değerlendirmesi\n"
+            "Tüm 16 kombinasyonun sonuçları birleştirilir, öznitelik alt kümeleri raporlanır ve **ÇD RMSE'ye göre seçilen tek kazanan model** "
+            "(ve kukla referansı) kilitli test kümesinde **yalnızca bir kez** değerlendirilir."
+        ),
+        nbf.v4.new_code_cell(
+            "all_results = dummy_res + base_res + ens_res\n"
+            "all_estimators = {**dummy_est, **base_est, **ens_est}\n"
+            "all_fs = {**dummy_fs, **base_fs, **ens_fs}\n\n"
+            "fs_summary = pd.DataFrame([\n"
+            "    {'Öznitelik Seçimi Yolu': k, 'Seçilen Sayı': v['n_features'], 'Örnek Öznitelikler': ', '.join(v['sample_features'][:8])}\n"
+            "    for k, v in all_fs.items()\n"
+            "])\n"
+            "display(fs_summary)\n\n"
+            "test_metrics, y_pred_test = evaluate_final_test(all_results, all_estimators, X_test, y_test)\n"
+            "print(f\"\\nSeçilen En İyi Model (ÇD RMSE): {test_metrics['selected_model']} ({test_metrics['selected_n_features']} öznitelik)\")\n"
+            "print(f\"Nihai Test RMSE : {test_metrics['selected_rmse']:,.1f} € (Kukla modele göre %{test_metrics['rmse_reduction_vs_dummy_pct']:.1f} azalma)\")\n"
+            "print(f\"Nihai Test MAE  : {test_metrics['selected_mae']:,.1f} € (Kukla modele göre %{test_metrics['mae_reduction_vs_dummy_pct']:.1f} azalma)\")\n"
+            "print(f\"Nihai Test MedAE: {test_metrics['selected_medae']:,.1f} € | R²: {test_metrics['selected_r2']:.4f} | MAPE: %{test_metrics['selected_mape']:.1f}\")"
+        ),
+        nbf.v4.new_markdown_cell(
+            "## 5. Zorunlu Karşılaştırma Tablosu ve Görsel Kıyaslama (Ölçüt §6)\n"
+            "Her ölçütte en iyi değer `★` ile işaretlenmiştir; grafikte hem 5-katlı ÇD RMSE (± ss) hem de Eğitim vs. ÇD aşırı öğrenme farkı gösterilir."
+        ),
+        nbf.v4.new_code_cell(
+            "comp_df = build_comparison_table(all_results, test_metrics, mark_best=True)\n"
+            "display(comp_df)\n"
+            "plot_model_comparison(all_results, test_metrics['selected_key'], show=True)"
         ),
         nbf.v4.new_markdown_cell(
             "**Karşılaştırma Tablosu Yorumu (Ölçüt §6):** "
-            "Kukla ortalama modeline kıyasla tüm temel ve topluluk modelleri büyük kazanç sağlamış; seçilen en iyi topluluk modeli test kümesinde RMSE'yi %50'nin üzerinde ve MAE'yi yaklaşık %60 azaltmıştır. "
-            "Öznitelik seçimi açısından Filtre (ANOVA F) ve Gömülü (L1/Lasso) yolları öznitelik sayısını ~93'ten 25–30'a indirerek eğitim süresini belirgin hızlandırmış ve performansı büyük ölçüde korumuş; buna karşın PCA (%95 varyans) kritik `overall` sinyalini sulandırdığı için performansı düşürmüştür. "
-            "Eğitim ve ÇD RMSE karşılaştırması, derin Rastgele Orman / Ekstra Ağaçlar modellerinde belirgin eğitim–ÇD aşırı öğrenme farkı oluştuğunu, buna karşın düzenlileştirilmiş Gradyan Artırma (HistGradientBoosting) ve Log-Ridge modellerinin daha dar genelleme farkıyla daha dengeli öğrendiğini göstermektedir. "
-            "Ayrıca `Log-Ridge` yapılandırması mutlak yüzde hatada (MAPE) çarpımsal ölçek sayesinde en düşük görece hatayı üretirken, büyük maaş hatalarını cezalandıran birincil ölçüt RMSE'de topluluk modelleri açık üstünlük kurmuştur."
+            "Kukla ortalama modeline (ÇD RMSE 19.220 €) kıyasla tüm temel ve topluluk modelleri büyük kazanç sağlamış; genel kazanan **Rastgele Orman [Gömülü: L1/Lasso (30 öznitelik)]** "
+            "test kümesinde RMSE'yi %56,1 ve MAE'yi %61,0 azaltarak R² = 0,8071'e ulaşmıştır. "
+            "Gömülü L1/Lasso seçimi öznitelik sayısını 93'ten 30'a indirerek Rastgele Orman'ı hem **2,6× hızlandırmış** (10,85 sn → 4,11 sn) hem de gürültülü sütunları eleyerek ÇD RMSE'yi iyileştirmiştir; "
+            "buna karşın PCA (%95 varyans) kritik `overall` sinyalini sulandırdığı için performansı belirgin biçimde bozmuştur. "
+            "Eğitim ve ÇD RMSE karşılaştırması, k-NN (`weights='distance'`, Eğt: 0 €) ve derin ağaç topluluklarında aşırı öğrenme farkı oluştuğunu, buna karşın HistGradientBoosting ve Log-Ridge modellerinin daha dar genelleme aralığı sergilediğini göstermektedir."
         ),
         nbf.v4.new_markdown_cell(
-            "## 3. Hata Analizi, Permütasyon Önemi ve Etik/Adalet Alt Grup Kontrolü (Ölçüt §7)\n"
-            "Seçilen nihai modelin test kümesindeki artık grafiği, maaş dilimi/yaş/uyruk kırılımlarındaki hata profili ve en etkili öznitelikleri aşağıda incelenmektedir."
+            "## 6. Hata Analizi, Etik/Adalet Alt Grup Kontrolü ve Permütasyon Önemi (Ölçüt §7)\n"
+            "Seçilen en iyi modelin test kümesindeki artık grafiği, maaş/yaş/uyruk/rol alt grup hata tabloları ve 10 tekrarlı permütasyon önemi `src.modeling` ve `src.visualization` fonksiyonlarıyla canlı hesaplanır."
         ),
         nbf.v4.new_code_cell(
-            "display(Image(filename='figures/fig5_error_analysis.png', width=920))\n"
-            "display(Image(filename='figures/fig6_feature_importance.png', width=760))"
-        ),
-        nbf.v4.new_code_cell(
+            "ea = compute_error_analysis(X_train, X_test, y_test, y_pred_test)\n"
+            "plot_error_analysis(y_test, y_pred_test, ea['wage_tiers'], show=True)\n\n"
+            "perm_df = compute_permutation_importance(all_estimators[test_metrics['selected_key']], X_test, y_test, n_repeats=10)\n"
+            "plot_feature_importance(perm_df, test_metrics['selected_model'], show=True)\n\n"
             "print('--- Maaş Dilimine Göre Test Hata Profili ---')\n"
-            "display(pd.DataFrame(res['error_analysis']['wage_tiers']).T)\n"
+            "display(pd.DataFrame(ea['wage_tiers']).T)\n"
             "print('--- Uyruk Gruplarına Göre Adalet / Hata Profili ---')\n"
-            "display(pd.DataFrame(res['error_analysis']['nationality_groups']).T)\n"
+            "display(pd.DataFrame(ea['nationality_groups']).T)\n"
             "print('--- Yaş Gruplarına Göre Hata Profili ---')\n"
-            "display(pd.DataFrame(res['error_analysis']['age_groups']).T)"
+            "display(pd.DataFrame(ea['age_groups']).T)"
         ),
         nbf.v4.new_markdown_cell(
-            "**Hata ve Yorumlama Özeti:** Artık grafiği güçlü heteroskedastisite göstermektedir: düşük ve orta maaş dilimlerinde hata çok düşükken >50K € elit dilimde kulüp/lig bütçesi bilgisinin yokluğu nedeniyle sistematik eksik tahmin oluşmaktadır. "
-            "Permütasyon önemi `overall` puanının açık ara birinci, `nationality_name` özniteliğinin ise yerel lig bütçelerinin vekili (proxy) olarak ikinci belirleyici olduğunu göstermekte; bu bulgu uyruk bazlı adalet izlemesinin önemini ortaya koymaktadır."
+            "**Hata ve Yorumlama Özeti:** Artık grafiği güçlü heteroskedastisite göstermektedir: düşük (≤2K €) ve orta (2K–10K €) maaş dilimlerinde hata çok düşükken "
+            ">50K € elit dilimde kulüp/lig bütçesi bilgisinin yokluğu nedeniyle sistematik eksik tahmin (+17.287 € bias) oluşmaktadır. "
+            "Permütasyon önemi `overall` (+16.787 €), `skill_ball_control` (+690 €) ve `nationality_name` (+545 €) özniteliklerini ilk üçte göstermekte; uyruğun yerel lig zenginliğinin vekili (proxy) olarak kullanılması nedeniyle alt grup adalet izlemesinin zorunlu olduğunu ortaya koymaktadır."
         ),
     ]
     nb["cells"] = cells

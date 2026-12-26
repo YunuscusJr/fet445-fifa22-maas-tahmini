@@ -849,8 +849,8 @@ def build_report():
         "• YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb — Baştan sona hatasız çalıştırılmış numaralı not defterleri\n"
         "• README.md ve requirements.txt — Çalıştırma sırası ve sabitlenmiş paket sürümleri\n"
         "• data/ — download_data.py, fifa_openml_45012.csv, data_dictionary.md ve splits/ (saklanan katmanlı bölme indeksleri)\n"
-        "• src/ — preprocessing.py, run_experiments.py, build_notebooks.py · results/ — results_summary.json, model_comparison_table.csv\n"
-        "• figures/ — 6 adet 300 DPI PNG şekil · report/ — build_report.py ve .docx kaynak dosya\n"
+        "• src/ — preprocessing.py, modeling.py, visualization.py (ortak kütüphane), run_experiments.py, build_notebooks.py\n"
+        "• results/ — results_summary.json, model_comparison_table.csv · figures/ — 6 adet 300 DPI PNG şekil · report/ — build_report.py ve .docx kaynak\n"
         "• YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4 — Sunum videosu (<100 MB, kayıttan sonra eklenir)",
     )
     replace_paragraph(

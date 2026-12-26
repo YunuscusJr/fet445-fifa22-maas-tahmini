@@ -1,6 +1,6 @@
 {
   "environment": {
-    "python": "3.12.13",
+    "python": "3.14.10",
     "os": "Linux-7.3.10-6-omarchy-x86_64-with-glibc2.44",
     "cpu": "x86_64",
     "scikit_learn": "1.9.1",
@@ -9,7 +9,7 @@
     "matplotlib": "3.11.2",
     "seaborn": "0.13.2",
     "random_state": 42,
-    "total_runtime_s": 557.17
+    "total_runtime_s": 398.76
   },
   "eda": {
     "n_rows": 19178,
@@ -535,8 +535,8 @@
       "train_r2_mean": 0.43214254329366736,
       "cv_mape_mean": 413.8363955392836,
       "cv_mape_std": 8.318352535633828,
-      "fit_time_s": 0.087,
-      "tuning_time_s": 0.08
+      "fit_time_s": 0.08,
+      "tuning_time_s": 0.15
     },
     {
       "key": "ridge_all",
@@ -558,8 +558,8 @@
       "train_r2_mean": 0.6782393883180402,
       "cv_mape_mean": 271.426748097599,
       "cv_mape_std": 5.332022258660627,
-      "fit_time_s": 0.041,
-      "tuning_time_s": 1.24
+      "fit_time_s": 0.039,
+      "tuning_time_s": 0.86
     },
     {
       "key": "ridge_pca",
@@ -581,8 +581,8 @@
       "train_r2_mean": 0.39906991965445726,
       "cv_mape_mean": 427.8202469777734,
       "cv_mape_std": 16.03902700115991,
-      "fit_time_s": 0.049,
-      "tuning_time_s": 0.84
+      "fit_time_s": 0.042,
+      "tuning_time_s": 0.6
     },
     {
       "key": "log_ridge_all",
@@ -604,8 +604,8 @@
       "train_r2_mean": 0.7037756939762446,
       "cv_mape_mean": 81.05305435662731,
       "cv_mape_std": 2.601700083092332,
-      "fit_time_s": 0.06,
-      "tuning_time_s": 1.21
+      "fit_time_s": 0.04,
+      "tuning_time_s": 0.81
     },
     {
       "key": "log_ridge_filter",
@@ -627,8 +627,8 @@
       "train_r2_mean": 0.6885438041694544,
       "cv_mape_mean": 91.59742283409621,
       "cv_mape_std": 2.7340185435111515,
-      "fit_time_s": 0.046,
-      "tuning_time_s": 1.23
+      "fit_time_s": 0.041,
+      "tuning_time_s": 0.74
     },
     {
       "key": "log_ridge_lasso",
@@ -650,8 +650,8 @@
       "train_r2_mean": 0.6935806891525799,
       "cv_mape_mean": 82.9849420964071,
       "cv_mape_std": 1.9708071636242275,
-      "fit_time_s": 1.16,
-      "tuning_time_s": 35.59
+      "fit_time_s": 0.649,
+      "tuning_time_s": 23.62
     },
     {
       "key": "knn_filter",
@@ -674,8 +674,8 @@
       "train_r2_mean": 0.9999999999999609,
       "cv_mape_mean": 129.21860692428146,
       "cv_mape_std": 3.6935117043467023,
-      "fit_time_s": 0.042,
-      "tuning_time_s": 2.34
+      "fit_time_s": 0.041,
+      "tuning_time_s": 1.65
     },
     {
       "key": "dt_all",
@@ -699,8 +699,8 @@
       "train_r2_mean": 0.7905070526315295,
       "cv_mape_mean": 126.50203077783313,
       "cv_mape_std": 3.9972165598364877,
-      "fit_time_s": 0.129,
-      "tuning_time_s": 8.53
+      "fit_time_s": 0.115,
+      "tuning_time_s": 5.37
     },
     {
       "key": "rf_all",
@@ -724,8 +724,8 @@
       "train_r2_mean": 0.8892012922086788,
       "cv_mape_mean": 112.13382274643315,
       "cv_mape_std": 4.2422812146772895,
-      "fit_time_s": 10.852,
-      "tuning_time_s": 82.34
+      "fit_time_s": 9.988,
+      "tuning_time_s": 64.37
     },
     {
       "key": "rf_filter",
@@ -749,8 +749,8 @@
       "train_r2_mean": 0.896071572687088,
       "cv_mape_mean": 121.71213033495624,
       "cv_mape_std": 4.777625012595656,
-      "fit_time_s": 10.944,
-      "tuning_time_s": 48.38
+      "fit_time_s": 9.727,
+      "tuning_time_s": 39.37
     },
     {
       "key": "rf_lasso",
@@ -774,8 +774,8 @@
       "train_r2_mean": 0.8997924601908316,
       "cv_mape_mean": 110.27840201158104,
       "cv_mape_std": 4.472813766970343,
-      "fit_time_s": 4.105,
-      "tuning_time_s": 82.69
+      "fit_time_s": 2.883,
+      "tuning_time_s": 54.65
     },
     {
       "key": "hgb_all",
@@ -800,8 +800,8 @@
       "train_r2_mean": 0.8417063733891421,
       "cv_mape_mean": 128.86036307275467,
       "cv_mape_std": 10.411246510589809,
-      "fit_time_s": 0.28,
-      "tuning_time_s": 125.29
+      "fit_time_s": 0.254,
+      "tuning_time_s": 80.5
     },
     {
       "key": "hgb_filter",
@@ -825,8 +825,8 @@
       "train_r2_mean": 0.8386837367681588,
       "cv_mape_mean": 134.61512582604664,
       "cv_mape_std": 8.336661736893234,
-      "fit_time_s": 0.173,
-      "tuning_time_s": 5.11
+      "fit_time_s": 0.188,
+      "tuning_time_s": 3.53
     },
     {
       "key": "et_all",
@@ -850,8 +850,8 @@
       "train_r2_mean": 0.9022322524369057,
       "cv_mape_mean": 106.52535350778628,
       "cv_mape_std": 3.934560444154426,
-      "fit_time_s": 7.813,
-      "tuning_time_s": 64.71
+      "fit_time_s": 6.583,
+      "tuning_time_s": 42.32
     }
   ],
   "test_metrics": {

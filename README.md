@@ -38,16 +38,16 @@ pip install -r requirements.txt
 python data/download_data.py
 ```
 
-### 3. Deneyleri ve Grafikleri Yeniden Üretme
-Ortak katmanlı %80/%20 eğitim-test bölmesini (`data/splits/`), 4 öznitelik seçimi yolunu (`Tüm Öznitelikler`, `Filtre: ANOVA F`, `Gömülü: L1/Lasso`, `PCA`), **Kukla → Temel → Topluluk** (3 topluluk modeli dahil) 5-katlı ÇD karşılaştırmasını, tek seferlik nihai test değerlendirmesini ve 300 DPI grafikleri yeniden üretmek için:
+### 3. Numaralı Not Defterlerini Sırayla Çalıştırma (Önerilen)
+Tüm model eğitimi, öznitelik seçimi, karşılaştırma tabloları ve grafikler `src/` altındaki modüler kütüphane (`preprocessing.py`, `modeling.py`, `visualization.py`) fonksiyonlarını çağırarak doğrudan not defterlerinde canlı yürütülür:
+1. **`YunusEmreSen_2040301022_Yunus_FET445_1.ipynb`** — Veri tanıtımı, tam veri sözlüğü, keşifsel veri analizi (EDA) görselleştirmeleri, çoklu doğrusallık incelemesi, ortak katmanlı veri bölmesinin oluşturulması/doğrulanması ve kukla model referansı.
+2. **`YunusEmreSen_2040301022_Yunus_FET445_2.ipynb`** — Sızıntısız `Pipeline` içi 4 öznitelik seçimi yoluyla **Kukla → Temel → Topluluk (3 topluluk ailesi)** 16 modelin canlı eğitimi, zorunlu karşılaştırma tablosu (RMSE, MAE, R², MAPE, Eğitim–ÇD aşırı öğrenme farkı, eğitim süresi), tek seferlik test değerlendirmesi, hata/artık analizi, permütasyon önemi ve uyruk/yaş adalet analizi.
+
+### 4. Komut Satırından Tüm Çıktıları Yeniden Üretme (İsteğe Bağlı)
+Aynı `src/` kütüphanesini komut satırından çağırıp `results/` ve 300 DPI `figures/` dosyalarını yenilemek için:
 ```bash
 python src/run_experiments.py
 ```
-
-### 4. Numaralı Not Defterlerini Sırayla Çalıştırma
-Not defterleri aşağıdaki sırayla baştan sona hatasız çalışır:
-1. **`YunusEmreSen_2040301022_Yunus_FET445_1.ipynb`** — Veri tanıtımı, tam veri sözlüğü, keşifsel veri analizi (EDA) görselleştirmeleri, çoklu doğrusallık incelemesi, ortak katmanlı veri bölmesinin oluşturulması/doğrulanması ve kukla model kontrolü.
-2. **`YunusEmreSen_2040301022_Yunus_FET445_2.ipynb`** — Sızıntısız `Pipeline` içi öznitelik mühendisliği ve öznitelik seçimi yolları, Kukla → Temel → Topluluk model karşılaştırma tablosu (RMSE, MAE, R², MAPE, Eğitim–ÇD aşırı öğrenme farkı, eğitim süresi), tek seferlik test değerlendirmesi, hata/artık analizi, permütasyon önemi ve uyruk/yaş adalet analizi.
 
 ### 5. Final Raporunu Yeniden Derleme (İsteğe Bağlı)
 ```bash
@@ -74,8 +74,11 @@ fet445-fifa22-maas-tahmini/
 │       ├── train_indices.csv
 │       └── test_indices.csv
 ├── src/
-│   ├── preprocessing.py                                      # Ortak FifaFeatureEngineer ve sızıntısız Pipeline üreticileri
-│   └── run_experiments.py                                    # Uçtan uca deney ve grafik betiği
+│   ├── preprocessing.py                                      # Ortak FifaFeatureEngineer, katmanlı bölme ve sızıntısız Pipeline bileşenleri
+│   ├── modeling.py                                           # Kukla->Temel->Topluluk eğitim, GridSearchCV, test & hata analizi kütüphanesi
+│   ├── visualization.py                                      # Türkçe EDA, model karşılaştırma ve hata analizi grafik kütüphanesi
+│   ├── run_experiments.py                                    # Komut satırından uçtan uca deney ve 300 DPI grafik üreticisi
+│   └── build_notebooks.py                                    # Numaralı not defterlerini üreten yardımcı betik
 ├── results/
 │   ├── results_summary.json                                  # Tüm ÇD, eğitim, test, hata ve önem çıktıları
 │   └── model_comparison_table.csv                            # Zorunlu model karşılaştırma tablosu
