@@ -49,11 +49,6 @@ Aynı `src/` kütüphanesini komut satırından çağırıp `results/` ve 300 DP
 python src/run_experiments.py
 ```
 
-### 5. Final Raporunu Yeniden Derleme (İsteğe Bağlı)
-```bash
-python src/build_report.py
-```
-
 ---
 
 ## Depo Yapısı
@@ -81,9 +76,7 @@ fet445-fifa22-maas-tahmini/
 │   ├── modeling.py                                           # Kukla->Temel->Topluluk eğitim, GridSearchCV, test & hata analizi kütüphanesi
 │   ├── visualization.py                                      # Türkçe EDA, model karşılaştırma ve hata analizi grafik kütüphanesi
 │   ├── run_experiments.py                                    # Komut satırından uçtan uca deney ve 300 DPI grafik üreticisi
-│   ├── build_notebooks.py                                    # Numaralı not defterlerini üreten yardımcı betik
-│   ├── build_report.py                                       # Word şablonundan final raporu üreticisi
-│   └── report_template.docx                                  # Ders rapor şablonu
+│   └── build_notebooks.py                                    # Numaralı not defterlerini üreten yardımcı betik
 ├── results/
 │   ├── results_summary.json                                  # Tüm ÇD, eğitim, test, hata ve önem çıktıları
 │   └── model_comparison_table.csv                            # Zorunlu model karşılaştırma tablosu
