@@ -17,10 +17,10 @@ from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE_PATH = REPO_ROOT / "report" / "template.docx"
+TEMPLATE_PATH = REPO_ROOT / "src" / "report_template.docx"
 RESULTS_PATH = REPO_ROOT / "results" / "results_summary.json"
 FIGURES_DIR = REPO_ROOT / "figures"
-OUT_DOCX = REPO_ROOT / "report" / "YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.docx"
+OUT_DOCX = REPO_ROOT / "YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.docx"
 
 BLUE = RGBColor(0x2E, 0x75, 0xB6)
 NAVY = RGBColor(0x1F, 0x38, 0x64)
@@ -262,9 +262,9 @@ def build_report():
         ("Rota", "Regresyon", DARK),
         ("Ekip adı", "Yunus (Bireysel Proje)", DARK),
         ("GitHub deposu", "https://github.com/YunuscusJr/fet445-fifa22-maas-tahmini", DARK),
-        ("YouTube sunumu", "[https://youtu.be/... — herkese açık ya da liste dışı, ≤10 dk]", BLUE),
+        ("YouTube sunumu", "https://youtu.be/ojrJiKZ4IS4", DARK),
         ("Veri seti", "FIFA 22 Oyuncu Verisi (OpenML-CTR23, ID: 45012), CC0: Public Domain", DARK),
-        ("Teslim tarihi", "26.12.2026", DARK),
+        ("Teslim tarihi", "29.12.2026", DARK),
     ]
     for ri, (k, v, col) in enumerate(t0_values):
         set_cell_text(t0.rows[ri].cells[0], k, bold=True, color=NAVY, size=9.4)
@@ -475,9 +475,9 @@ def build_report():
     replace_paragraph(
         p_2_3,
         "Tüm proje teslimleri https://github.com/YunuscusJr/fet445-fifa22-maas-tahmini GitHub deposunda toplanmış olup aynı dosyalar tek bir ZIP arşivi olarak ALMS sistemine de yüklenmektedir. "
-        "Depo; Final Raporu (YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf), Proje Önerisi (YunusEmreSen_2040301022_Yunus_FET445_ProjectOutline.pdf), "
-        "baştan sona hatasız çalıştırılmış iki numaralı Jupyter not defteri (YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb), ortak modüller (src/preprocessing.py, src/run_experiments.py), "
-        "requirements.txt, README.md, ham veri + indirme betiği + veri sözlüğü (data/), saklanan katmanlı bölme indeksleri (data/splits/), 300 DPI şekiller (figures/) ve 10 dakikanın altındaki sunum videosunu (.mp4 ve YouTube bağlantısı) içermektedir.",
+        "Depo; Final Raporu (YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf ve .docx), Proje Önerisi (YunusEmreSen_2040301022_Yunus_FET445_ProjectOutline.pdf), "
+        "baştan sona hatasız çalıştırılmış iki numaralı Jupyter not defteri (YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb), ortak kütüphane (src/), "
+        "requirements.txt, README.md, ham veri + indirme betiği + veri sözlüğü (data/), saklanan katmanlı bölme indeksleri (data/splits/), 300 DPI şekiller (figures/) ve sunum materyallerini (YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4, .pptx ve YouTube bağlantısı: https://youtu.be/ojrJiKZ4IS4) doğrudan depo kök dizininde içermektedir.",
     )
 
     # §3
@@ -845,19 +845,19 @@ def build_report():
     replace_paragraph(
         p_11_2,
         "GitHub deposu (https://github.com/YunuscusJr/fet445-fifa22-maas-tahmini) ve ALMS tek ZIP teslimi aşağıdaki yapıdadır:\n"
-        "• YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf ve _ProjectOutline.pdf — Final raporu ve proje önerisi\n"
+        "• YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf (.docx) ve _ProjectOutline.pdf — Final raporu ve proje önerisi\n"
+        "• YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4 (38 MB, https://youtu.be/ojrJiKZ4IS4) ve .pptx — Sunum videosu ve slaytları\n"
         "• YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb — Baştan sona hatasız çalıştırılmış numaralı not defterleri\n"
         "• README.md ve requirements.txt — Çalıştırma sırası ve sabitlenmiş paket sürümleri\n"
         "• data/ — download_data.py, fifa_openml_45012.csv, data_dictionary.md ve splits/ (saklanan katmanlı bölme indeksleri)\n"
-        "• src/ — preprocessing.py, modeling.py, visualization.py (ortak kütüphane), run_experiments.py, build_notebooks.py\n"
-        "• results/ — results_summary.json, model_comparison_table.csv · figures/ — 6 adet 300 DPI PNG şekil · report/ — build_report.py ve .docx kaynak\n"
-        "• YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4 — Sunum videosu (<100 MB, kayıttan sonra eklenir)",
+        "• src/ — preprocessing.py, modeling.py, visualization.py (ortak kütüphane), run_experiments.py, build_notebooks.py, build_report.py\n"
+        "• results/ — results_summary.json, model_comparison_table.csv · figures/ — 6 adet 300 DPI PNG şekil",
     )
     replace_paragraph(
         p_11_3,
         "Depo kök dizininden adım adım yeniden üretim: (1) python3 -m venv .venv && source .venv/bin/activate; (2) pip install -r requirements.txt; "
         "(3) python data/download_data.py (CSV zaten depoda hazırdır); (4) python src/run_experiments.py (tüm bölmeleri, 16 deneyi, tabloları ve 6 grafiği üretir); "
-        "(5) Sırayla YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb not defterlerini çalıştırın; (6) İsteğe bağlı olarak python report/build_report.py ile raporu yeniden derleyin.",
+        "(5) Sırayla YunusEmreSen_2040301022_Yunus_FET445_1.ipynb ve _2.ipynb not defterlerini çalıştırın; (6) İsteğe bağlı olarak python src/build_report.py ile raporu yeniden derleyin.",
     )
 
     # §12

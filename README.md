@@ -5,7 +5,7 @@ Bu depo, **Veri Madenciliği (FET445)** dersi final projesi kapsamında **FIFA 2
 - **Öğrenci:** Yunus Emre Şen (Öğrenci No: `2040301022`, E-posta: `yunusemresen@stu.topkapi.edu.tr`)
 - **Ekip / Grup Adı:** `Yunus` (Bireysel Proje)
 - **GitHub Deposu:** https://github.com/YunuscusJr/fet445-fifa22-maas-tahmini
-- **Sunum Videosu (YouTube):** *[≤10 dakikalık liste dışı / herkese açık YouTube bağlantısı eklenecektir]*
+- **Sunum Videosu (YouTube):** https://youtu.be/ojrJiKZ4IS4
 
 ---
 
@@ -51,7 +51,7 @@ python src/run_experiments.py
 
 ### 5. Final Raporunu Yeniden Derleme (İsteğe Bağlı)
 ```bash
-python report/build_report.py
+python src/build_report.py
 ```
 
 ---
@@ -63,6 +63,9 @@ fet445-fifa22-maas-tahmini/
 ├── requirements.txt
 ├── YunusEmreSen_2040301022_Yunus_FET445_ProjectOutline.pdf   # 10. hafta Proje Önerisi (PDF)
 ├── YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf    # Final Raporu (PDF)
+├── YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.docx   # Final Raporu (Word kaynak)
+├── YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4     # Sunum Videosu (38 MB, YouTube: https://youtu.be/ojrJiKZ4IS4)
+├── YunusEmreSen_2040301022_Yunus_FET445_Presentation.pptx    # Sunum Slaytları (PowerPoint)
 ├── YunusEmreSen_2040301022_Yunus_FET445_1.ipynb              # Notebook 1: Veri Tanıtımı, EDA & Ortak Bölme
 ├── YunusEmreSen_2040301022_Yunus_FET445_2.ipynb              # Notebook 2: Modelleme, Karşılaştırma & Hata Analizi
 ├── data/
@@ -78,14 +81,11 @@ fet445-fifa22-maas-tahmini/
 │   ├── modeling.py                                           # Kukla->Temel->Topluluk eğitim, GridSearchCV, test & hata analizi kütüphanesi
 │   ├── visualization.py                                      # Türkçe EDA, model karşılaştırma ve hata analizi grafik kütüphanesi
 │   ├── run_experiments.py                                    # Komut satırından uçtan uca deney ve 300 DPI grafik üreticisi
-│   └── build_notebooks.py                                    # Numaralı not defterlerini üreten yardımcı betik
+│   ├── build_notebooks.py                                    # Numaralı not defterlerini üreten yardımcı betik
+│   ├── build_report.py                                       # Word şablonundan final raporu üreticisi
+│   └── report_template.docx                                  # Ders rapor şablonu
 ├── results/
 │   ├── results_summary.json                                  # Tüm ÇD, eğitim, test, hata ve önem çıktıları
 │   └── model_comparison_table.csv                            # Zorunlu model karşılaştırma tablosu
-├── figures/                                                  # 300 DPI Türkçe rapor ve EDA grafikleri
-└── report/
-    ├── build_report.py                                       # Word şablonundan final raporu üreticisi
-    └── YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.docx
+└── figures/                                                  # 300 DPI Türkçe rapor ve EDA grafikleri
 ```
-
-*(Not: Sunum kaydı tamamlandığında `YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4` (<100 MB) dosyası bu kök dizine eklenip YouTube bağlantısı rapor kapak sayfasına ve bu README dosyasına işlenecektir.)*
