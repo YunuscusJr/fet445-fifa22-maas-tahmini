@@ -2,7 +2,7 @@
 
 Bu depo, **Veri Madenciliği (FET445)** dersi final projesi kapsamında **FIFA 22 Oyuncu Verisi (OpenML-CTR23, ID: 45012)** üzerinde haftalık profesyonel futbolcu maaşlarının (`wage_eur`) **Regresyon** rotasında tahmin edilmesi çalışmasının tüm yeniden üretilebilir kodlarını, veri sözlüğünü, ortak katmanlı veri bölmelerini, çalıştırılmış Jupyter not defterlerini, görsellerini ve raporlarını içerir.
 
-- **Öğrenci:** Yunus Emre Şen (Öğrenci No: `2040301022`, E-posta: `yunusemresen@stu.topkapi.edu.tr`)
+- **Öğrenci:** Yunus Emre Şen (Öğrenci No: `22040301022`, E-posta: `yunusemresen@stu.topkapi.edu.tr`)
 - **Ekip / Grup Adı:** `Yunus` (Bireysel Proje)
 - **GitHub Deposu:** https://github.com/YunuscusJr/fet445-fifa22-maas-tahmini
 - **Sunum Videosu (YouTube):** https://youtu.be/ojrJiKZ4IS4
@@ -40,8 +40,8 @@ python data/download_data.py
 
 ### 3. Numaralı Not Defterlerini Sırayla Çalıştırma (Önerilen)
 Tüm model eğitimi, öznitelik seçimi, karşılaştırma tabloları ve grafikler `src/` altındaki modüler kütüphane (`preprocessing.py`, `modeling.py`, `visualization.py`) fonksiyonlarını çağırarak doğrudan not defterlerinde canlı yürütülür:
-1. **`YunusEmreSen_2040301022_Yunus_FET445_1.ipynb`** — Veri tanıtımı, tam veri sözlüğü, keşifsel veri analizi (EDA) görselleştirmeleri, çoklu doğrusallık incelemesi, ortak katmanlı veri bölmesinin oluşturulması/doğrulanması ve kukla model referansı.
-2. **`YunusEmreSen_2040301022_Yunus_FET445_2.ipynb`** — Sızıntısız `Pipeline` içi 4 öznitelik seçimi yoluyla **Kukla → Temel → Topluluk (3 topluluk ailesi)** 16 modelin canlı eğitimi, zorunlu karşılaştırma tablosu (RMSE, MAE, R², MAPE, Eğitim–ÇD aşırı öğrenme farkı, eğitim süresi), tek seferlik test değerlendirmesi, hata/artık analizi, permütasyon önemi ve uyruk/yaş adalet analizi.
+1. **`YunusEmreSen_22040301022_Yunus_FET445_1.ipynb`** — Veri tanıtımı, tam veri sözlüğü, keşifsel veri analizi (EDA) görselleştirmeleri, çoklu doğrusallık incelemesi, ortak katmanlı veri bölmesinin oluşturulması/doğrulanması ve kukla model referansı.
+2. **`YunusEmreSen_22040301022_Yunus_FET445_2.ipynb`** — Sızıntısız `Pipeline` içi 4 öznitelik seçimi yoluyla **Kukla → Temel → Topluluk (3 topluluk ailesi)** 16 modelin canlı eğitimi, zorunlu karşılaştırma tablosu (RMSE, MAE, R², MAPE, Eğitim–ÇD aşırı öğrenme farkı, eğitim süresi), tek seferlik test değerlendirmesi, hata/artık analizi, permütasyon önemi ve uyruk/yaş adalet analizi.
 
 ### 4. Komut Satırından Tüm Çıktıları Yeniden Üretme (İsteğe Bağlı)
 Aynı `src/` kütüphanesini komut satırından çağırıp `results/` ve 300 DPI `figures/` dosyalarını yenilemek için:
@@ -56,13 +56,13 @@ python src/run_experiments.py
 fet445-fifa22-maas-tahmini/
 ├── README.md
 ├── requirements.txt
-├── YunusEmreSen_2040301022_Yunus_FET445_ProjectOutline.pdf   # 10. hafta Proje Önerisi (PDF)
-├── YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.pdf    # Final Raporu (PDF)
-├── YunusEmreSen_2040301022_Yunus_FET445_ProjectReport.docx   # Final Raporu (Word kaynak)
-├── YunusEmreSen_2040301022_Yunus_FET445_Presentation.mp4     # Sunum Videosu (38 MB, YouTube: https://youtu.be/ojrJiKZ4IS4)
-├── YunusEmreSen_2040301022_Yunus_FET445_Presentation.pptx    # Sunum Slaytları (PowerPoint)
-├── YunusEmreSen_2040301022_Yunus_FET445_1.ipynb              # Notebook 1: Veri Tanıtımı, EDA & Ortak Bölme
-├── YunusEmreSen_2040301022_Yunus_FET445_2.ipynb              # Notebook 2: Modelleme, Karşılaştırma & Hata Analizi
+├── YunusEmreSen_22040301022_Yunus_FET445_ProjectOutline.pdf   # 10. hafta Proje Önerisi (PDF)
+├── YunusEmreSen_22040301022_Yunus_FET445_ProjectReport.pdf    # Final Raporu (PDF)
+├── YunusEmreSen_22040301022_Yunus_FET445_ProjectReport.docx   # Final Raporu (Word kaynak)
+├── YunusEmreSen_22040301022_Yunus_FET445_Presentation.mp4     # Sunum Videosu (38 MB, YouTube: https://youtu.be/ojrJiKZ4IS4)
+├── YunusEmreSen_22040301022_Yunus_FET445_Presentation.pptx    # Sunum Slaytları (PowerPoint)
+├── YunusEmreSen_22040301022_Yunus_FET445_1.ipynb              # Notebook 1: Veri Tanıtımı, EDA & Ortak Bölme
+├── YunusEmreSen_22040301022_Yunus_FET445_2.ipynb              # Notebook 2: Modelleme, Karşılaştırma & Hata Analizi
 ├── data/
 │   ├── download_data.py                                      # OpenML ID 45012 indirme betiği
 │   ├── fifa_openml_45012.csv                                 # Ham tablo verisi (19.178 × 29)

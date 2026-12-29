@@ -4,8 +4,8 @@ Her iki not defteri de tüm EDA, grafik üretimi ve canlı model eğitimini `src
 modüler kütüphane fonksiyonlarını çağırarak doğrudan not defteri hücrelerinde gerçekleştirir.
 
 Üretilen dosyalar (depo kök dizininde):
-  - YunusEmreSen_2040301022_Yunus_FET445_1.ipynb  (Veri Tanıtımı, Veri Sözlüğü, EDA & Ortak Bölme)
-  - YunusEmreSen_2040301022_Yunus_FET445_2.ipynb  (Canlı Modelleme: Kukla->Temel->Topluluk & Değerlendirme)
+  - YunusEmreSen_22040301022_Yunus_FET445_1.ipynb  (Veri Tanıtımı, Veri Sözlüğü, EDA & Ortak Bölme)
+  - YunusEmreSen_22040301022_Yunus_FET445_2.ipynb  (Canlı Modelleme: Kukla->Temel->Topluluk & Değerlendirme)
 """
 
 from pathlib import Path
@@ -24,7 +24,7 @@ def build_notebook_1():
     cells = [
         nbf.v4.new_markdown_cell(
             "# FET445 Final Projesi — Not Defteri 1: Veri Tanıtımı, Veri Sözlüğü, EDA ve Ortak Bölme\n\n"
-            "- **Öğrenci:** Yunus Emre Şen (`2040301022`) · **Grup:** `Yunus` (Bireysel)\n"
+            "- **Öğrenci:** Yunus Emre Şen (`22040301022`) · **Grup:** `Yunus` (Bireysel)\n"
             "- **Rota:** Regresyon · **Veri Seti:** FIFA 22 Oyuncu Verisi (OpenML-CTR23, ID: `45012`, CC0: Public Domain)\n"
             "- **Mimari:** Tüm veri hazırlığı, görselleştirme ve modelleme fonksiyonları `src/` altındaki ortak kütüphaneden (`src.preprocessing`, `src.visualization`, `src.modeling`) çağrılır.\n\n"
             "Bu not defteri, **Değerlendirme Ölçütleri §1, §2 ve §4** gereğince veri setini tanıtır, 6 sütunlu veri sözlüğünü üretir, "
@@ -144,7 +144,7 @@ def build_notebook_1():
         ),
     ]
     nb["cells"] = cells
-    out = REPO_ROOT / "YunusEmreSen_2040301022_Yunus_FET445_1.ipynb"
+    out = REPO_ROOT / "YunusEmreSen_22040301022_Yunus_FET445_1.ipynb"
     with open(out, "w", encoding="utf-8") as f:
         nbf.write(nb, f)
     print(f"Created {out.name}")
@@ -160,7 +160,7 @@ def build_notebook_2():
     cells = [
         nbf.v4.new_markdown_cell(
             "# FET445 Final Projesi — Not Defteri 2: Canlı Modelleme, Öznitelik Seçimi ve Nihai Değerlendirme\n\n"
-            "- **Öğrenci:** Yunus Emre Şen (`2040301022`) · **Grup:** `Yunus` (Bireysel)\n"
+            "- **Öğrenci:** Yunus Emre Şen (`22040301022`) · **Grup:** `Yunus` (Bireysel)\n"
             "- **Modüler Kütüphane:** Tüm Pipeline kurulumu, `GridSearchCV`, 5-katlı ÇD, hata analizi ve grafik fonksiyonları `src.preprocessing`, `src.modeling` ve `src.visualization` modüllerinden çağrılır; **tüm 16 model bu not defteri içinde canlı olarak eğitilir**.\n"
             "- **Ortak Protokol:** `data/splits/split_indices.json` (katmanlı %80/%20 bölme, katmanlı 5-katlı ÇD, `RANDOM_STATE = 42`)\n"
             "- **Ölçütler:** RMSE *(birincil)*, MAE, R², MAPE (%) + Eğitim–ÇD aşırı öğrenme farkı + eğitim süresi"
@@ -283,7 +283,7 @@ def build_notebook_2():
         ),
     ]
     nb["cells"] = cells
-    out = REPO_ROOT / "YunusEmreSen_2040301022_Yunus_FET445_2.ipynb"
+    out = REPO_ROOT / "YunusEmreSen_22040301022_Yunus_FET445_2.ipynb"
     with open(out, "w", encoding="utf-8") as f:
         nbf.write(nb, f)
     print(f"Created {out.name}")
